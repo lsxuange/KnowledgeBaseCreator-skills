@@ -60,7 +60,7 @@ description: 在用户指定目录中创建或接管一个 Markdown 知识库：
 
 ## 6. 配置契约
 
-`kb-profile.yaml` 放在知识库根目录。最小字段：
+`kb-profile.yaml` 放在知识库根目录。最小字段共六项：`schema_version` 与 5 项配置字段（`kb.name`、`kb.language`、`format.platform`、`format.link_style`、`structure.preset`）。
 
 ```yaml
 schema_version: 1
@@ -98,7 +98,7 @@ structure:
 写入 `kb-profile.yaml` 前，必须同时通过以下检查：
 
 1. `schema_version` 是整数 `1`；
-2. 六项最小字段完整（`schema_version` + 5 项配置字段）：`schema_version`、`kb.name`、`kb.language`、`format.platform`、`format.link_style`、`structure.preset`；
+2. 六项最小字段完整：`schema_version` 与 5 项配置字段（`kb.name`、`kb.language`、`format.platform`、`format.link_style`、`structure.preset`）；
 3. `kb.name` 非空；`kb.language` 非空，使用 BCP 47 形式；其余字段值在允许范围内；
 4. 平台、链接和附件组合合法；
 5. 如果提供 `structure.notes_dir` 或 `structure.attachment_dir`，其值必须是知识库根目录内的相对路径，不含 `..`；`structure.attachment_dir` 可以是 `none`，表示不使用附件目录；

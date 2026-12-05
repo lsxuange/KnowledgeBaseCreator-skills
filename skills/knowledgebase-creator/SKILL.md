@@ -79,11 +79,11 @@ description: 将知识库中的原始笔记、文档、资料或用户提供的�
 | --- | --- | --- |
 | `SKILL.md`（本文件） | 入口、触发、边界、文件操作模式与授权、执行顺序、加载规则、冲突调度 | 不定义证据、领域、结构、格式或质量规则 |
 | `references/architecture/knowledge-analysis-model.md` | 知识分析：主题、核心问题、模块、关系、边界 | 不判定证据等级，不定义 Claim 类型，不执行研究 |
-| `references/architecture/document-structure.md` | 文档结构与内容呈现策略 | 不定义证据分类，不用 E 等级或来源类型作结构维度 |
-| `references/standards/domain-standard.md` | 各领域专业判断要求 | 不定义领域归属规则，不判定证据等级 |
+| `references/architecture/document-structure.md` | 文档结构与内容呈现策略；章节完成标准（§5.5） | 不定义证据分类，不用 E 等级或来源类型作结构维度 |
+| `references/standards/domain-standard.md` | 各领域专业判断要求；技术事实核验清单（§4.9） | 不定义领域归属规则，不判定证据等级 |
 | `references/standards/evidence-standard.md` | 证据概念唯一权威：Input Role、Source Type、Claim 类型、E0–E3、来源可信度、Claim 级领域归属、Claim-Evidence 对应、证据记录 | 不负责具体研究执行，不判定整篇文档质量状态 |
 | `references/workflows/research-workflow.md` | 研究执行：检索、核验、建立 Claim-Evidence 关系、提出初步 E 评估 | 不定义证据分类与等级，不做最终证据判定 |
-| `references/workflows/content-production-workflow.md` | 内容生产：把研究结果写成文档 | 不得提高证据等级，不得代替质量审查 |
+| `references/workflows/content-production-workflow.md` | 内容生产：把研究结果写成文档；案例分类、标注与使用边界（§4 阶段六） | 不得提高证据等级，不得代替质量审查 |
 | `references/workflows/quality-review-workflow.md` | 质量审查：八维检查、严重度判定、E0–E3 最终复核、PASS/CONDITIONAL/FAIL 最终判定 | 不重定义证据、领域、结构或格式标准 |
 | `references/standards/format-standard.md` | 格式配置唯一权威：读取 `kb-profile.yaml`、平台判定、Frontmatter/链接/附件策略、通用 Markdown、命名与文件安全 | 不定义证据概念、领域规则、文档结构或质量状态 |
 | `references/standards/obsidian-standard.md` | Obsidian 叠加层：仅在 `platform: obsidian` 时细化 Wikilink、YAML、嵌入、标签与正文格式 | 不定义平台选择、通用格式策略、证据概念、领域规则或质量状态 |
@@ -94,9 +94,10 @@ description: 将知识库中的原始笔记、文档、资料或用户提供的�
 2. 证据概念冲突：以 `evidence-standard.md` 为准。
 3. 领域专业判断冲突：以 `domain-standard.md` 为准。
 4. 文档结构冲突：以 `document-structure.md` 为准。
-5. 格式配置、平台选择、Frontmatter/链接/附件策略冲突：以 `format-standard.md` 为准；`platform: obsidian` 时，Obsidian 具体语法以 `obsidian-standard.md` 为准。
-6. 质量结果与证据最终等级冲突：以 `quality-review-workflow.md` 为准。
-7. 本文件与其他文件冲突：以其他职责文件为准，本文件只负责调度。
+5. 章节完成标准、案例分类、技术事实核验冲突：分别以 `document-structure.md` §5.5、`content-production-workflow.md` §4 阶段六、`domain-standard.md` §4.9 为准。
+6. 格式配置、平台选择、Frontmatter/链接/附件策略冲突：以 `format-standard.md` 为准；`platform: obsidian` 时，Obsidian 具体语法以 `obsidian-standard.md` 为准。
+7. 质量结果与证据最终等级冲突：以 `quality-review-workflow.md` 为准。
+8. 本文件与其他文件冲突：以其他职责文件为准，本文件只负责调度。
 
 ## 5. 标准执行流程
 
@@ -122,9 +123,9 @@ description: 将知识库中的原始笔记、文档、资料或用户提供的�
 | 知识分析 | `knowledge-analysis-model.md` | `domain-standard.md`（领域初判） | 知识模块、关系、边界、Claim 候选 |
 | 领域识别 | `evidence-standard.md` §7、`domain-standard.md` | — | Claim 级领域归属 |
 | 资料研究 | `research-workflow.md`、`evidence-standard.md` | `domain-standard.md` | 研究交接包、初步 E、证据与缺口 |
-| 结构设计 | `document-structure.md` | `domain-standard.md` | 章节骨架与职责 |
-| 内容生产 | `content-production-workflow.md`、`format-standard.md`、研究交接包 | `obsidian-standard.md`（仅 `platform: obsidian`）、`references/examples/`、`assets/templates/` | 知识文档草稿 |
-| 质量审查 | `quality-review-workflow.md`、`format-standard.md` | `evidence-standard.md`、`domain-standard.md`、`obsidian-standard.md`（仅 `platform: obsidian`） | 八维结果、最终 E、质量状态 |
+| 结构设计 | `document-structure.md`（含 §5.5 章节完成标准） | `domain-standard.md` | 章节骨架、职责与完成标准 |
+| 内容生产 | `content-production-workflow.md`（含 §4 阶段六案例规范）、`format-standard.md`、研究交接包 | `obsidian-standard.md`（仅 `platform: obsidian`）、`references/examples/`、`assets/templates/` | 知识文档草稿 |
+| 质量审查 | `quality-review-workflow.md`（含 §2.8 可复现抽样）、`format-standard.md`、`document-structure.md` §5.5 | `evidence-standard.md`、`domain-standard.md`（含 §4.9 技术事实核验）、`content-production-workflow.md` §4 阶段六（案例）、`obsidian-standard.md`（仅 `platform: obsidian`） | 八维结果、最终 E、质量状态 |
 | 交付 | `format-standard.md`、`content-production-workflow.md` §11 | `obsidian-standard.md`（仅 `platform: obsidian`）、`scripts/`（结构检查、内部链接检查） | 成稿、路径与报告 |
 
 ## 7. 场景加载规则
@@ -152,6 +153,9 @@ description: 将知识库中的原始笔记、文档、资料或用户提供的�
 - **Claim 类型（6 类）**：事实、理论观点、解释性结论、分析推断、争议性判断、未证实信息。见 `evidence-standard.md` §2–3。
 - **E0–E3**：只用于单个 Claim 的证据支持等级，不用于 Source 评级，不作为章节或标签。Research 给出初步评估，`quality-review-workflow.md` 最终判定。见 `evidence-standard.md` §6、§14。
 - **Claim 级领域归属**：以 Claim 为单位确定 Primary Domain / Supporting Domains，不以文档主题替代。见 `evidence-standard.md` §7。
+- **章节完成标准**：按章节类型判断是否完成了解释任务，不是固定章节清单或模板。见 `document-structure.md` §5.5。
+- **案例类型（4 类）**：真实案例、简化真实案例、假设示例、思想类比。类型只描述真实性与表达用途，不等于证据等级。见 `content-production-workflow.md` §4 阶段六。
+- **技术事实核验**：API、方法签名、访问修饰符、版本行为、配置、命令、限制、性能数据与代码验证状态。未核实须标注，不得写成确定结论。见 `domain-standard.md` §4.9。
 - **三类标记不可混用**：E0–E3（证据等级）、Critical/Major/Minor/Cosmetic（问题严重度）、PASS/CONDITIONAL/FAIL（交付状态）。后两者由 `quality-review-workflow.md` 定义。
 
 ## 9. 研究深度摘要
@@ -178,6 +182,9 @@ description: 将知识库中的原始笔记、文档、资料或用户提供的�
 - 重要 Claim 有明确依据，或已标注不确定性；
 - 没有虚构来源、数据、案例或内部链接；
 - 结构与知识目标匹配，而非模板填充；
+- 每个核心章节达到 `document-structure.md` §5.5 的完成标志；
+- 案例类型、来源或假设声明符合 `content-production-workflow.md` §4 阶段六；
+- 技术事实的版本、环境与验证状态符合 `domain-standard.md` §4.9；
 - 格式配置与平台规则一致：`plain` 或 `other` 不使用 Wikilink、嵌入、块引用或 Callout；`frontmatter: none` 不写 YAML；内部链接风格与解析结果一致；
 - 输出目录符合 `target_dir` 路由结果；`preset: domain` 未静默写入 `notes_dir` 根目录；
 - Claim、来源类型与 E 等级未被混用；
@@ -191,10 +198,27 @@ description: 将知识库中的原始笔记、文档、资料或用户提供的�
 
 - **格式配置**：写作前读取 `format-standard.md`，记录平台、链接、Frontmatter、附件策略与来源；只有 `platform: obsidian` 时才加载 `obsidian-standard.md`。
 - **参考示例**：需要判断章节取舍、比较不同知识形态的写法，或查看 Claim 表达、引用与不确定性处理方式时，读取 `references/examples/` 中对应示例。示例展示的是一种可行写法，不是唯一结构，也不构成新的规则来源。
-- **选择模板**：结构设计完成后，按主知识形态选用 `assets/templates/` 中对应模板作为骨架。模板只提供章节提示，可按知识需要增删；不得把模板提示文字写入成稿，也不得用模板替代 `document-structure.md` 的结构判断。
-- **Markdown 结构检查**：内容生产完成、提交质量审查前，在本 Skill 目录下尝试运行 `python scripts/validate_markdown.py <文件或目录>`。ERROR 必须修复；WARNING 需人工确认并在交付报告中说明。脚本是可选增强，Python 不可用或脚本无法运行时记录“未执行”，不阻断交付。
+- **选择模板**：结构设计完成后，按主知识形态选用 `assets/templates/` 中对应模板作为骨架。模板只提供章节提示，可按知识需要增删；章节是否完成按 `document-structure.md` §5.5 判断，不按模板是否填满判断；不得把模板提示文字写入成稿，也不得用模板替代结构判断。
+- **Markdown 结构检查**：内容生产完成、提交质量审查前，在本 Skill 目录下尝试运行 `python scripts/validate_markdown.py <文件或目录>`。检查项包括空文件、编码、Frontmatter 未闭合/重复键/制表符、标题层级、多个 H1、空标题、空章节、占位符、模板注释残留、代码块未闭合或缺少语言、表格列数。ERROR 必须修复；WARNING 需人工确认并在交付报告中说明。脚本是可选增强，Python 不可用或脚本无法运行时记录“未执行”，不阻断交付。
 - **内部链接检查**：交付前或批量整理知识库后，在本 Skill 目录下尝试运行 `python scripts/check_internal_links.py <知识库根目录>`。检查 Wikilink、Markdown 相对路径链接与 Markdown 图片引用；无法解析的 Wikilink 默认记为 WARNING，因为目标笔记可能尚未创建；相对路径链接或图片缺失记为 ERROR。传入子目录时扫描与索引范围缩小，指向目录外笔记或附件的链接可能被报为缺失，需要完整解析时传知识库根目录。Python 不可用或脚本无法运行时记录“未执行”，不阻断交付。
 - **脚本失败的边界**：脚本只做机械检查，不判断知识正确性、证据充分性或链接语义。脚本通过不等于质量审查通过，PASS/CONDITIONAL/FAIL 仍只由 `quality-review-workflow.md` 判定。
+
+自动可检与必须人工的边界：
+
+| 检查项 | 自动可检（脚本） | 必须人工 |
+| --- | --- | --- |
+| 空文件/编码/Frontmatter 未闭合、重复键、制表符 | `validate_markdown.py` | — |
+| 标题层级/多个 H1/空标题/空章节 | `validate_markdown.py` | 章节是否承担解释任务（`document-structure.md` §5.5） |
+| 代码块未闭合/代码块缺语言/表格列数 | `validate_markdown.py` | 代码可运行性、版本与环境正确性 |
+| 占位符/模板注释残留 | `validate_markdown.py` | 残留内容是否影响语义 |
+| Wikilink/相对链接/图片目标存在性 | `check_internal_links.py` | 链接必要性、语义、目标是否应存在 |
+| 知识准确性、证据充分性、Claim 类型与 E0–E3 | 不检查 | 全部人工 |
+| 案例类型/来源或假设声明/案例与知识点对应 | 不检查 | 100% 人工 |
+| 版本、环境、命令与代码验证状态 | 不检查 | 按 `domain-standard.md` §4.9 人工抽查 |
+| 平台语义（plain/other 下误用 Obsidian 语法） | 不检查 | 按 `format-standard.md` 人工判断 |
+| PASS/CONDITIONAL/FAIL | 不检查 | 仅 `quality-review-workflow.md` 判定 |
+
+模板文件 `*-template.md` 跳过空章节与模板注释检查；脚本是可选增强，通过不等于质量审查通过。
 
 ---
 

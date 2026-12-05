@@ -133,7 +133,7 @@ tags:
 以下链接仅用于示例导航，不代表这些主题之间存在实质知识关联。
 
 - [[concept-example|认知失调]]
-- [[technical-example|冰箱为什么能保鲜]]
+- [[mechanism-example|冰箱为什么能保鲜]]
 - [[comparison-example|科举制与九品中正制]]
 
 ## 参考资料

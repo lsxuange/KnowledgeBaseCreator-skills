@@ -106,7 +106,7 @@ tags:
 以下链接仅用于示例导航，不代表这些主题之间存在实质知识关联。
 
 - [[concept-example|认知失调]]
-- [[technical-example|冰箱为什么能保鲜]]
+- [[mechanism-example|冰箱为什么能保鲜]]
 - [[tutorial-example|租房押金退还的证据准备]]
 
 ## 参考资料

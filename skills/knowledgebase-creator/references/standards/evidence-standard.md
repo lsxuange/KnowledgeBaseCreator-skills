@@ -822,7 +822,7 @@ AI 技术论文可以说明模型结构和算法性能，但不能单独替代�
 
 对于重要 Claim，应建立清晰的对应关系：
 
-```
+```text
 Claim → Evidence → Source
 ```
 
@@ -940,7 +940,7 @@ Claim → Evidence → Source
 
 示例：
 
-```
+```text
 ## 参考资料
 
 - [Docker 官方文档](https://docs.docker.com/)

@@ -66,7 +66,7 @@ Creator 默认只新建；未经 `SKILL.md` §3.1 授权，不修改已有笔记
 阅读 profile 后，检查：
 
 - `schema_version` 是否存在；v1 应为整数 `1`。缺失时按 v1 解释并记录；非整数或小于 1 时按无效 profile 处理；数值高于 1 时按更高版本规则降级。
-- 五项最小配置字段（不含 `schema_version`，版本另行校验）：`kb.name`、`kb.language`、`format.platform`、`format.link_style`、`structure.preset`。
+- 最小字段共六项：`schema_version` 与 5 项配置字段（`kb.name`、`kb.language`、`format.platform`、`format.link_style`、`structure.preset`）；版本另行校验。
 - 可选字段是否在允许范围内。
 - 如果提供 `structure.notes_dir` 或 `structure.attachment_dir` 的实际路径，其值必须是知识库根目录内的相对路径；`structure.attachment_dir: none` 表示不使用附件目录。拒绝绝对路径、含 `..` 的路径和指向根目录外的符号链接。
 - 是否存在重复键、制表符缩进或明显 YAML 语法错误。
@@ -410,9 +410,26 @@ format:
 
 ### 12.3 脚本
 
-- `validate_markdown.py` 检查 Markdown 结构；它不解析 profile，不判断平台。
+- `validate_markdown.py` 检查 Markdown 结构，包括空文件、编码、Frontmatter、标题层级、空标题、空章节、占位符、模板注释残留、代码块闭合与语言标注、表格列数；它不解析 profile，不判断平台。
 - `check_internal_links.py` 同时支持 Wikilink、Markdown 相对路径链接与 Markdown 图片引用；Wikilink 无法解析记为警告，相对路径链接或图片缺失记为错误。
 - 脚本通过不等于质量审查通过；PASS / CONDITIONAL / FAIL 仍由 `quality-review-workflow.md` 判定。
+
+自动可检与必须人工的边界：
+
+| 检查项 | 自动可检（脚本） | 必须人工 |
+| --- | --- | --- |
+| 空文件/编码/Frontmatter 未闭合、重复键、制表符 | `validate_markdown.py` | — |
+| 标题层级/多个 H1/空标题/空章节 | `validate_markdown.py` | 章节是否承担解释任务（`document-structure.md` §5.5） |
+| 代码块未闭合/代码块缺语言/表格列数 | `validate_markdown.py` | 代码可运行性、版本与环境正确性 |
+| 占位符/模板注释残留 | `validate_markdown.py` | 残留内容是否影响语义 |
+| Wikilink/相对链接/图片目标存在性 | `check_internal_links.py` | 链接必要性、语义、目标是否应存在 |
+| 知识准确性、证据充分性、Claim 类型与 E0–E3 | 不检查 | 全部人工 |
+| 案例类型/来源或假设声明/案例与知识点对应 | 不检查 | 100% 人工 |
+| 版本、环境、命令与代码验证状态 | 不检查 | 按 `domain-standard.md` §4.9 人工抽查 |
+| 平台语义（plain/other 下误用 Obsidian 语法） | 不检查 | 按 `format-standard.md` 人工判断 |
+| PASS/CONDITIONAL/FAIL | 不检查 | 仅 `quality-review-workflow.md` 判定 |
+
+模板文件 `*-template.md` 跳过空章节与模板注释检查；脚本是可选增强，通过不等于质量审查通过。
 
 ### 12.4 交付报告
 

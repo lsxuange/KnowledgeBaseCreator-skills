@@ -695,7 +695,7 @@ Claim ID 与 Evidence 记录仅用于研究过程和交接追踪，不要求全�
 
 必要时生成内部研究摘要：
 
-```
+```text
 # Research Summary
 
 ## Research Scope

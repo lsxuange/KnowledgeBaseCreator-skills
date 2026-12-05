@@ -3,8 +3,19 @@
 """对 Markdown 文档执行机械性结构检查。
 
 只检查可以被规则稳定判断的问题：空文件、标题层级、YAML 基本语法、
-未完成占位符、代码块闭合、表格列数等。不判断知识是否正确、证据是否
-充分，也不替代 quality-review-workflow.md 的质量审查。
+未完成占位符、代码块闭合、表格列数、空章节、代码块缺语言与模板注释
+残留等。不判断知识是否正确、证据是否充分，也不替代
+quality-review-workflow.md 的质量审查。
+
+检查项说明：
+    EMPTY_SECTION     叶章节没有任何可见内容（空行与 HTML 注释不算内容，
+                      有子标题的章节不按叶章节判断）
+    CODE_NO_LANG      开围栏没有 info string；只检查开围栏，不检查闭围栏
+    TEMPLATE_COMMENT  HTML 注释（含跨行）残留“写作提示”“模板提示”
+                      “使用方式：”“完成前检查”“交付前删除本注释”等标记
+    文件名为 *-template.md 的模板跳过 EMPTY_SECTION 与 TEMPLATE_COMMENT；
+    注释内的标题、表格、围栏与占位符仍不参与结构检查，未闭合注释仍报
+    COMMENT_UNCLOSED。
 
 用法：
     python scripts/validate_markdown.py <文件或目录> [更多路径...]
@@ -37,6 +48,9 @@ PLACEHOLDER = re.compile(
 )
 YAML_KEY = re.compile(r"^([A-Za-z0-9_\-\u4e00-\u9fff]+)[ \t]*:(.*)$")
 URL_LIKE = re.compile(r"^[A-Za-z][A-Za-z0-9+.\-]*://|^data:", re.IGNORECASE)
+TEMPLATE_COMMENT_MARKERS = (
+    "写作提示", "模板提示", "使用方式：", "完成前检查", "交付前删除本注释",
+)
 
 
 @dataclass(frozen=True)
@@ -182,18 +196,24 @@ def cell_count(line: str) -> int:
     return len(re.split(r"(?<!\\)\|", stripped))
 
 
-def mask_html_comments(line: str, in_comment: bool) -> tuple[str, bool]:
-    """移除 HTML 注释内容，返回 (可见文本, 是否仍在注释中)。
+def mask_html_comments(
+    line: str, in_comment: bool, comment_parts: list[str]
+) -> tuple[str, bool, bool]:
+    """移除 HTML 注释内容，返回 (可见文本, 是否仍在注释中, 本行是否新开注释)。
 
+    comment_parts 累积当前注释的正文，供模板注释标记检查使用；
     注释内容不参与结构检查。
     """
     output: list[str] = []
     index = 0
+    started = False
     while index < len(line):
         if in_comment:
             end = line.find("-->", index)
             if end == -1:
-                return "".join(output), True
+                comment_parts.append(line[index:])
+                return "".join(output), True, started
+            comment_parts.append(line[index:end])
             index = end + 3
             in_comment = False
         else:
@@ -204,7 +224,8 @@ def mask_html_comments(line: str, in_comment: bool) -> tuple[str, bool]:
             output.append(line[index:start])
             index = start + 4
             in_comment = True
-    return "".join(output), in_comment
+            started = True
+    return "".join(output), in_comment, started
 
 
 def mask_inline_code(line: str) -> str:
@@ -212,13 +233,19 @@ def mask_inline_code(line: str) -> str:
     return re.sub(r"`+[^`\n]*`+", lambda match: " " * len(match.group(0)), line)
 
 
-def check_body(lines: list[str], start: int, path: Path, findings: list[Finding]) -> None:
+def check_body(
+    lines: list[str], start: int, path: Path, findings: list[Finding],
+    is_template: bool = False,
+) -> None:
     headings: list[tuple[int, str, int]] = []
+    content_lines: set[int] = set()
     in_fence = False
     fence_char = ""
     fence_len = 0
     fence_start = 0
     in_comment = False
+    comment_start = 0
+    comment_parts: list[str] = []
     table_block: list[tuple[int, str]] = []
 
     def flush_table() -> None:
@@ -231,6 +258,19 @@ def check_body(lines: list[str], start: int, path: Path, findings: list[Finding]
                 add(findings, path, line_no, "WARNING", "TABLE_COLUMNS",
                     f"表格列数与首行不一致（首行 {expected} 列）")
         table_block.clear()
+
+    def flush_comment() -> None:
+        """结束一段 HTML 注释时检查模板提示标记。"""
+        nonlocal comment_start
+        text = "".join(comment_parts)
+        comment_parts.clear()
+        if text and not is_template:
+            for marker in TEMPLATE_COMMENT_MARKERS:
+                if marker in text:
+                    add(findings, path, comment_start, "WARNING", "TEMPLATE_COMMENT",
+                        f"HTML 注释残留模板提示：{marker}")
+                    break
+        comment_start = 0
 
     for index in range(start, len(lines)):
         raw_line = lines[index]
@@ -247,15 +287,24 @@ def check_body(lines: list[str], start: int, path: Path, findings: list[Finding]
             continue
 
         # 先剥离注释，注释内的 ``` 不得开启围栏；注释内容不参与结构检查
-        line, in_comment = mask_html_comments(raw_line, in_comment)
+        was_in_comment = in_comment
+        line, in_comment, started = mask_html_comments(raw_line, in_comment, comment_parts)
+        if started and not comment_start:
+            comment_start = line_no
+        if (was_in_comment or started) and not in_comment:
+            flush_comment()
 
         fence_match = FENCE_OPEN.match(line)
         if fence_match:
             flush_table()
+            if not fence_match.group(2).strip():
+                add(findings, path, line_no, "WARNING", "CODE_NO_LANG",
+                    "代码块开围栏未标注语言")
             in_fence = True
             fence_char = fence_match.group(1)[0]
             fence_len = len(fence_match.group(1))
             fence_start = line_no
+            content_lines.add(line_no)
             continue
 
         if EMPTY_HEADING.match(line):
@@ -266,6 +315,9 @@ def check_body(lines: list[str], start: int, path: Path, findings: list[Finding]
         if heading_match:
             headings.append((len(heading_match.group(1)),
                              heading_match.group(2).strip(), line_no))
+        elif line.strip():
+            # 非标题的可见文本、列表或表格行，记为所属章节的内容
+            content_lines.add(line_no)
 
         if line.strip().startswith("|"):
             table_block.append((line_no, line))
@@ -286,6 +338,7 @@ def check_body(lines: list[str], start: int, path: Path, findings: list[Finding]
     if in_comment:
         add(findings, path, len(lines), "WARNING", "COMMENT_UNCLOSED",
             "HTML 注释可能存在未闭合的 <!--")
+        flush_comment()
 
     h1 = [item for item in headings if item[0] == 1]
     if not h1:
@@ -301,6 +354,23 @@ def check_body(lines: list[str], start: int, path: Path, findings: list[Finding]
             add(findings, path, line_no, "WARNING", "HEADING_JUMP",
                 f"标题层级从 H{previous[0]} 跳到 H{level}")
         previous = (level, line_no)
+
+    # 空章节：叶标题到下一个同级或更高级标题之间没有可见内容。
+    # 空行与 HTML 注释不计入 content_lines；有子标题时按非叶章节跳过。
+    if not is_template:
+        for position, (level, title, line_no) in enumerate(headings):
+            boundary = len(lines) + 1
+            has_child = False
+            for next_level, _next_title, next_line in headings[position + 1:]:
+                if next_level <= level:
+                    boundary = next_line
+                    break
+                has_child = True
+            if has_child:
+                continue
+            if not any(line_no < content_no < boundary for content_no in content_lines):
+                add(findings, path, line_no, "WARNING", "EMPTY_SECTION",
+                    f"章节没有可见内容：{title}")
 
 
 def check_file(path: Path) -> list[Finding]:
@@ -323,7 +393,8 @@ def check_file(path: Path) -> list[Finding]:
 
     lines = text.splitlines()
     body_start = check_frontmatter(lines, path, findings)
-    check_body(lines, body_start, path, findings)
+    is_template = path.name.endswith("-template.md")
+    check_body(lines, body_start, path, findings, is_template=is_template)
     return findings
 
 

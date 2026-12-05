@@ -1,6 +1,24 @@
 # Changelog
 
-## 0.3.1 - 未发布
+## 0.3.2 - 未发布
+
+质量审查抽样、校验脚本与示例结构增强：
+
+- `quality-review-workflow.md` 新增 §2.8 可复现抽样：按实质 `##` 章节抽样复核 Claim Type、Primary Domain、Source Type、证据对应与最终 E；技术事实按 `domain-standard.md` §4.9 至少 3 条，案例与示例 100% 核对类型标签、来源或假设声明、知识点对应与适用边界；记录章节、对象、位置和结果。阶段三、阶段五与 §7 报告模板补充抽样步骤和 `Sampling Record`；§4.2 补充 P3 不作为完整性缺口。
+- Creator `SKILL.md` 的 §6 质量审查行注明“含 §2.8 可复现抽样”。
+- `validate_markdown.py` 新增 `EMPTY_SECTION`、`CODE_NO_LANG`、`TEMPLATE_COMMENT` 三个 WARNING：叶子章节无可见内容、代码围栏缺少语言、HTML 注释残留写作提示；模板文件 `*-template.md` 跳过空章节与模板注释检查，代码围栏内的注释符号不参与判定。为全仓 60 处未标语言的代码围栏补充语言，脚本与文档检查恢复 0 ERROR / 0 WARNING。
+- 在 Creator `SKILL.md` §11、`format-standard.md` §12.3 与 README 的检查结构中补充同一张“脚本自动检查 / 人工审查”对照表，并同步脚本能力描述（空章节、代码块缺语言、模板注释残留）。
+- 四个模板补充统一的完成前检查注释，指向 `document-structure.md` §5.5，避免交付空章节。
+- 将 `technical-example.md` 重命名为 `mechanism-example.md`，同步概念、比较、实践示例中的链接；新增 `technology-example.md`，以 Python 上下文管理器与 `with` 语句示范版本表、官方来源、假设示例标注和代码验证状态，代码已在 Python 3.14.3（Windows x64）实际运行。
+- 统一 Setup 与 Creator 的最小字段表述为“六项最小字段：`schema_version` 与 5 项配置字段（`kb.name`、`kb.language`、`format.platform`、`format.link_style`、`structure.preset`）”，并同步各文档中的字段数量口径。
+- README 版本更新为 0.3.2；补充 2026-12-05 维护者手工冒烟测试记录：Windows、Claude Code v2.1.337（Opus 5.5）、空工作区拉取 Skill、建库并完成两篇知识文档；未附运行日志，非仓库内自动化测试。示例说明改为概念、机制、比较、实践与技术五类，跨领域示例覆盖心理、生活、法律、历史、技术。
+
+已知限制：
+
+- 自动化测试仍未建立，当前以脚本静态检查与人工验收为主；
+- 心理学等专门领域规范尚未单独成章。
+
+## 0.3.1 - 2026-12-04
 
 P0/P1/P2 修复与示例跨领域化：
 

@@ -25,7 +25,7 @@
 
 ### 1. 安装
 
-1. 获取仓库：`git clone <仓库地址>`，或下载 ZIP 后解压，进入解压目录下的 `skills/`。
+1. 获取仓库：`git clone https://github.com/lsxuange/KnowledgeBaseCreator_skills.git`，或下载 ZIP 后解压，进入解压目录下的 `skills/`。
 2. 把两个 Skill 目录复制到运行时的 skills 目录。以 Claude Code 为例：
 
 ```text
@@ -118,7 +118,7 @@ Setup 只建立结构和约定；Creator 才生产知识内容。两者分开，
 
 解析与降级规则：
 
-- 六项最小字段（`schema_version` + 5 项配置字段）：`schema_version`、`kb.name`、`kb.language`、`format.platform`、`format.link_style`、`structure.preset`；缺失的可选字段使用默认值。
+- 最小字段共六项：`schema_version` 与 5 项配置字段（`kb.name`、`kb.language`、`format.platform`、`format.link_style`、`structure.preset`）；缺失的可选字段使用默认值。
 - `schema_version` 缺失时按 `1` 解释并警告；非整数或小于 `1` 时 profile 不生效；更高版本降级运行。
 - 无效组合回退而不失败，例如 `plain + wikilink` 改为 Markdown 链接、附件改用相对路径；`platform: other` 在 v1 中按保守规则处理，不直接生成 Wikilink。
 - 没有 profile、YAML 无法解析或 profile 不可读时，Creator 探测现有笔记约定，不自动创建或修改 profile。
@@ -198,9 +198,9 @@ KnowledgeBaseCreator/
 | [references/workflows/research-workflow.md](skills/knowledgebase-creator/references/workflows/research-workflow.md) | 检索、核验、Claim-Evidence 关系与初步 E 评估 |
 | [references/workflows/content-production-workflow.md](skills/knowledgebase-creator/references/workflows/content-production-workflow.md) | 把研究结果写成文档 |
 | [references/workflows/quality-review-workflow.md](skills/knowledgebase-creator/references/workflows/quality-review-workflow.md) | 八维审查、严重度判定、最终 E 等级与 PASS/CONDITIONAL/FAIL |
-| [references/examples/](skills/knowledgebase-creator/references/examples/) | 概念、机制、比较、实践四类示例 |
+| [references/examples/](skills/knowledgebase-creator/references/examples/) | 概念、机制、比较、实践与技术五类示例；技术示例示范版本、来源、案例类型与代码验证状态 |
 | [assets/templates/](skills/knowledgebase-creator/assets/templates/) | 四类文档骨架 |
-| [scripts/validate_markdown.py](skills/knowledgebase-creator/scripts/validate_markdown.py) | Markdown 结构机械检查（可选，需 Python 3.7+，Python 标准库） |
+| [scripts/validate_markdown.py](skills/knowledgebase-creator/scripts/validate_markdown.py) | Markdown 结构机械检查，含空章节、代码块缺语言与模板注释残留（可选，需 Python 3.7+，Python 标准库） |
 | [scripts/check_internal_links.py](skills/knowledgebase-creator/scripts/check_internal_links.py) | Wikilink、相对路径链接与 Markdown 图片引用检查（可选，需 Python 3.7+，Python 标准库） |
 
 ### 仓库级文件
@@ -299,9 +299,26 @@ python skills/knowledgebase-creator/scripts/check_internal_links.py skills/
 
 ### 检查结构
 
-- 用 `validate_markdown.py` 检查空文件、标题层级、YAML 基本语法、未闭合代码块和表格列数；
+- 用 `validate_markdown.py` 检查空文件、编码、Frontmatter、标题层级、空标题、空章节、占位符、模板注释残留、代码块闭合与语言标注、表格列数；
 - 用 `check_internal_links.py` 检查 Wikilink、相对路径与 Markdown 图片引用；脚本应以知识库根目录为参数，传入子目录时扫描范围缩小，目录外链接可能被报为缺失；
 - 脚本无法解析的 Wikilink 记为警告，因为目标笔记可能尚未创建。
+
+自动可检与必须人工的边界：
+
+| 检查项 | 自动可检（脚本） | 必须人工 |
+| --- | --- | --- |
+| 空文件/编码/Frontmatter 未闭合、重复键、制表符 | `validate_markdown.py` | — |
+| 标题层级/多个 H1/空标题/空章节 | `validate_markdown.py` | 章节是否承担解释任务（`document-structure.md` §5.5） |
+| 代码块未闭合/代码块缺语言/表格列数 | `validate_markdown.py` | 代码可运行性、版本与环境正确性 |
+| 占位符/模板注释残留 | `validate_markdown.py` | 残留内容是否影响语义 |
+| Wikilink/相对链接/图片目标存在性 | `check_internal_links.py` | 链接必要性、语义、目标是否应存在 |
+| 知识准确性、证据充分性、Claim 类型与 E0–E3 | 不检查 | 全部人工 |
+| 案例类型/来源或假设声明/案例与知识点对应 | 不检查 | 100% 人工 |
+| 版本、环境、命令与代码验证状态 | 不检查 | 按 `domain-standard.md` §4.9 人工抽查 |
+| 平台语义（plain/other 下误用 Obsidian 语法） | 不检查 | 按 `format-standard.md` 人工判断 |
+| PASS/CONDITIONAL/FAIL | 不检查 | 仅 `quality-review-workflow.md` 判定 |
+
+模板文件 `*-template.md` 跳过空章节与模板注释检查；脚本是可选增强，通过不等于质量审查通过。
 
 ### 升级 Skill
 
@@ -324,7 +341,7 @@ python skills/knowledgebase-creator/scripts/check_internal_links.py skills/
 
 ## 当前状态与限制
 
-当前版本为开发中的 `0.3.1`：
+当前版本为开发中的 `0.3.2`：
 
 | 能力 | 状态 |
 | --- | --- |
@@ -334,14 +351,16 @@ python skills/knowledgebase-creator/scripts/check_internal_links.py skills/
 | Creator 读取 `kb-profile.yaml` | 可用；校验最小字段、按维度应用优先级、无效组合回退；无 profile 时探测现有约定 |
 | `domain` 目录路由与 `target_dir` | 可用；仅在已存在的领域子目录中选择，不自动创建，无法唯一匹配时确认 |
 | 纯 Markdown 交付（`platform: plain`） | 可用；不使用 Wikilink 或 Obsidian 专属语法 |
-| 跨领域示例 | 可用；示例覆盖心理、生活、法律、历史主题 |
+| 跨领域示例 | 可用；示例覆盖心理、生活、法律、历史、技术主题 |
+| Claude Code 安装与触发 | 已实测（2026-12-05，Windows，v2.1.337，Opus 5.5） |
 | 结构维护（批量重命名、孤立笔记、链接修复） | 后续版本 |
 | 心理学等专门领域规范 | 通用流程可用；专门规则后续补充 |
 | 自动化测试与插件清单 | 后续版本 |
 
 已知限制：
 
-- 尚未在真实 Claude Code 会话中完成安装加载测试，目前以静态检查为主；
+- 测试记录（维护者手工冒烟测试，2026-12-05）：Windows；Claude Code v2.1.337（Opus 5.5）；空工作区拉取 Skill、创建知识库并完成两篇知识文档；基础流程可用。写作风格与取舍仍需按个人知识库持续调教。该记录不是仓库内自动化测试，未附运行日志；后续版本补充自动化冒烟测试。
+- 自动化测试与插件清单仍未建立；心理学等专门领域规范尚未单独成章。
 
 ## 常见问题
 

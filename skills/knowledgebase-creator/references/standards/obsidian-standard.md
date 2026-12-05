@@ -91,7 +91,7 @@ Obsidian 插件、主题和第三方扩展可能存在差异。
 
 示例：
 
-```
+```yaml
 ---
 title: Docker
 aliases:
@@ -143,7 +143,7 @@ tags:
 
 示例：
 
-```
+```yaml
 title: Linux Namespace
 ```
 
@@ -155,7 +155,7 @@ title: Linux Namespace
 
 示例：
 
-```
+```yaml
 aliases:
   - 命名空间
   - Linux 命名空间
@@ -171,7 +171,7 @@ aliases:
 
 示例：
 
-```
+```yaml
 tags:
   - technology
   - operating-system
@@ -190,7 +190,7 @@ tags:
 
 示例：
 
-```
+```yaml
 created: 2026-12-03
 updated: 2026-12-03
 ```
@@ -208,7 +208,7 @@ updated: 2026-12-03
 
 示例：
 
-```
+```yaml
 source:
   - 官方技术文档
   - 相关研究论文
@@ -224,7 +224,7 @@ source:
 
 例如：
 
-```
+```yaml
 status: draft
 ```
 
@@ -258,7 +258,7 @@ status: draft
 
 推荐：
 
-```
+```text
 Docker.md
 Linux Namespace.md
 Spring Boot 自动配置.md
@@ -267,7 +267,7 @@ TCP 三次握手.md
 
 不推荐：
 
-```
+```text
 学习笔记.md
 资料整理.md
 知识点1.md
@@ -305,7 +305,7 @@ TCP 三次握手.md
 
 特别注意 Windows 文件系统不支持的字符：
 
-```
+```text
 < > : " / \ | ? *
 ```
 
@@ -327,25 +327,25 @@ TCP 三次握手.md
 
 基本形式：
 
-```
+```text
 [[Docker]]
 ```
 
 带显示别名：
 
-```
+```text
 [[Linux Namespace|Linux 命名空间]]
 ```
 
 链接到文档中的标题：
 
-```
+```text
 [[Docker#容器的基本原理]]
 ```
 
 带显示别名的标题链接：
 
-```
+```text
 [[Docker#容器的基本原理|容器原理]]
 ```
 
@@ -374,7 +374,7 @@ TCP 三次握手.md
 
 例如：
 
-```
+```text
 Docker 通过 Linux 内核提供的 [[Linux Namespace]] 和 [[Linux Cgroups]] 等机制实现容器隔离与资源管理。
 ```
 
@@ -406,7 +406,7 @@ Docker 通过 Linux 内核提供的 [[Linux Namespace]] 和 [[Linux Cgroups]] �
 
 示例：
 
-```
+```text
 [[技术/Linux Namespace]]
 ```
 
@@ -425,7 +425,7 @@ Docker 通过 Linux 内核提供的 [[Linux Namespace]] 和 [[Linux Cgroups]] �
 
 示例（`link_style: wikilink`）：
 
-```
+```text
 相关知识：[[Docker]]
 
 官方文档：[Docker Documentation](https://docs.docker.com/)
@@ -454,7 +454,7 @@ Obsidian 支持使用 `/` 表示层级标签。
 
 例如：
 
-```
+```yaml
 tags:
   - technology/backend
   - technology/database
@@ -481,7 +481,7 @@ tags:
 
 建议采用：
 
-```
+```text
 # 文档标题
 
 ## 一级章节
@@ -559,7 +559,7 @@ tags:
 
 示例：
 
-```
+```java
 public class Example {
     public static void main(String[] args) {
         System.out.println("Hello Obsidian");
@@ -569,7 +569,7 @@ public class Example {
 
 对于命令行示例：
 
-```
+```bash
 docker ps
 ```
 
@@ -586,13 +586,13 @@ docker ps
 
 行内公式：
 
-```
+```text
 速度可以表示为 $v = \frac{s}{t}$。
 ```
 
 块级公式：
 
-```
+```latex
 $$
 E = mc^2
 $$
@@ -610,7 +610,7 @@ Obsidian 支持 Mermaid 图表。
 
 示例：
 
-````
+````markdown
 ```mermaid
 flowchart TD
     A[开始] --> B[处理]
@@ -644,7 +644,7 @@ flowchart TD
 
 示例：
 
-```
+```text
 参考资料：
 
 - [Docker 官方文档](https://docs.docker.com/)
@@ -662,7 +662,7 @@ flowchart TD
 
 示例：
 
-```
+```text
 ## 参考资料
 
 - Author. "Paper Title." Journal Name, 2025. DOI: ...
@@ -714,7 +714,7 @@ flowchart TD
 
 例如（`link_style: wikilink`）：
 
-```
+```text
 本节内容可结合 [[操作系统]] 中的进程管理部分理解。
 ```
 
@@ -736,19 +736,19 @@ flowchart TD
 
 基本语法：
 
-```
+```text
 ![[image.png]]
 ```
 
 指定宽度：
 
-```
+```text
 ![[image.png|500]]
 ```
 
 使用外部图片：
 
-```
+```text
 ![图片说明](https://example.com/image.png)
 ```
 
@@ -777,7 +777,7 @@ flowchart TD
 
 可以采用：
 
-```
+```markdown
 ---
 title: 示例主题
 ---
@@ -815,7 +815,7 @@ title: 示例主题
 
 示例：
 
-```
+```text
 ## 相关知识
 
 - [[操作系统]]

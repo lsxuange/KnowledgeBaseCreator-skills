@@ -25,7 +25,7 @@
 
 ## 4. 最小字段（Setup 至少写入）
 
-最小字段共六项：`schema_version` + 5 项配置字段。
+最小字段共六项：`schema_version` 与 5 项配置字段（`kb.name`、`kb.language`、`format.platform`、`format.link_style`、`structure.preset`）。
 
 | 字段 | 类型 | 允许值 | 说明 |
 |---|---|---|---|
