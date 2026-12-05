@@ -1,0 +1,42 @@
+# kb-profile 契约示例（schema_version: 1）
+# 位置：知识库根目录 kb-profile.yaml
+# 说明：Setup 只写用户确认过的字段；Creator 对缺失的可选字段使用默认值。
+
+schema_version: 1
+
+kb:
+  name: "个人知识库"
+  language: zh-CN
+  created_by: knowledgebase-setup
+  created_at: "2026-12-04"
+
+format:
+  # plain | obsidian | other
+  # plain 只能配 markdown 链接和 relative 附件；other 在 v1 中按保守规则处理
+  platform: obsidian
+  # markdown | wikilink
+  # 只有 obsidian 可以配 wikilink
+  link_style: wikilink
+  # none | minimal | extended
+  frontmatter: minimal
+  # relative | wikilink
+  # 只有 obsidian 可以配 wikilink
+  attachment_style: wikilink
+
+structure:
+  # minimal | standard | domain | custom
+  # domain 要求 notes_dir 下已有领域子目录；缺失或非法时 Creator 按 custom 处理
+  preset: standard
+  # 笔记直接放在知识库根目录时可用 "."
+  notes_dir: notes
+  # `none` 表示不使用附件目录；其他值为知识库根目录内相对路径
+  attachment_dir: attachments
+
+conventions:
+  # none | optional | required
+  tags: optional
+  heading_numbering: false
+
+review:
+  # stable | slow | fast
+  default_volatility: slow
