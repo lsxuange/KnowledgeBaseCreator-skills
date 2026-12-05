@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="冰箱温区示意">
+  <rect width="640" height="360" fill="#ffffff"/>
+  <text x="32" y="36" font-family="sans-serif" font-size="20" fill="#1f2937">冰箱温区示意（自制）</text>
+  <rect x="90" y="60" width="460" height="80" rx="8" fill="#dbeafe" stroke="#3b82f6"/>
+  <text x="110" y="108" font-family="sans-serif" font-size="20" fill="#1e3a8a">冷冻室　约 -18°C</text>
+  <rect x="90" y="150" width="460" height="80" rx="8" fill="#e0f2fe" stroke="#0ea5e9"/>
+  <text x="110" y="198" font-family="sans-serif" font-size="20" fill="#0c4a6e">冷藏室上层　约 4°C</text>
+  <rect x="90" y="240" width="460" height="80" rx="8" fill="#ecfeff" stroke="#06b6d4"/>
+  <text x="110" y="288" font-family="sans-serif" font-size="20" fill="#164e63">冷藏室下层 / 抽屉　约 0–4°C</text>
+</svg>

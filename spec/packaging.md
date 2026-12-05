@@ -68,13 +68,15 @@ spec/
 docs/
 tests/
 .github/
+QUICKSTART.md
+examples/
 README.md
 LICENSE
 CHANGELOG.md
 .gitignore
 ```
 
-其中 `docs/` 仍为预留路径；`tests/` 与 `.github/` 已建立，分别存放仓库级自动化测试与 CI 配置。它们不随 Skill 发布，Skill 也不得反向引用。
+其中 `docs/` 仍为预留路径；`tests/` 与 `.github/` 已建立，分别存放仓库级自动化测试与 CI 配置。它们不随 Skill 发布，Skill 也不得反向引用。`QUICKSTART.md` 与 `examples/` 是新手引导与示例知识库，同样不随 Skill 发布；示例库需通过两个脚本的 `--strict` 检查（仓库测试已覆盖）。
 
 它们可以引用两个 Skill，但两个 Skill 不得反向引用它们。
 
@@ -85,4 +87,5 @@ CHANGELOG.md
 - 确认 `SKILL.md` 的 `name` 与目录名一致；
 - 确认脚本在 Skill 目录下可运行，或在无 Python 时有降级说明；
 - 确认没有从 Skill 指向 `spec/`、`docs/`、`tests/` 的链接；
-- 在仓库根目录运行 `python -m unittest discover -s tests -t . -v`，确认脚本契约与资产冒烟通过。
+- 在仓库根目录运行 `python -m unittest discover -s tests -t . -v`，确认脚本契约与资产冒烟通过；
+- 确认 `examples/sample-kb` 通过两个脚本的 `--strict` 检查（仓库测试已覆盖）。

@@ -4,56 +4,65 @@
 # 用途：让 knowledgebase-creator 知道这个知识库的格式与目录约定。
 # 说明：本文件是示例；Setup 只写入用户逐项确认过的字段。
 #       没有这个文件时，Creator 会根据现有笔记自动探测约定。
+#
+# —— 最小可用配置 ——
+# 必填 6 项（不能删除）：schema_version、kb.name、kb.language、
+#   format.platform、format.link_style、structure.preset。
+# 可选 9 项（可整段删除，删除后使用默认值）：本文件其余字段。
+# 组合约束：plain 只能配 markdown 链接和 relative 附件；obsidian 可配 wikilink；
+#   other 在 v1 中按保守规则处理。
+# 下面的 [必填] / [可选，默认 …] 都只是注释，不参与解析。
 
+# [必填] 契约版本；v1 固定为 1
 schema_version: 1
 
 kb:
-  # 知识库名称，用于报告与提示，不要求与目录名相同
+  # [必填] 知识库名称，用于报告与提示，不要求与目录名相同
   name: "我的知识库"
-  # 主要写作语言，使用 BCP 47 形式
+  # [必填] 主要写作语言，使用 BCP 47 形式
   language: zh-CN
-  # 可选：创建者标识
+  # [可选，默认 knowledgebase-setup] 创建者标识
   created_by: knowledgebase-setup
-  # 可选：创建日期，使用真实日期
+  # [可选，默认空] 创建日期，使用真实日期
   # created_at: "2026-12-04"
 
 format:
-  # plain | obsidian | other
+  # [必填] plain | obsidian | other
   # Obsidian 知识库用 obsidian；纯 Markdown 用 plain
   # plain 只能配 markdown 链接和 relative 附件；other 在 v1 中按保守规则处理
   platform: obsidian
-  # markdown | wikilink
+  # [必填] markdown | wikilink
   # 使用 [[笔记名]] 时选 wikilink；使用 [文本](路径.md) 时选 markdown
   # 只有 obsidian 可以配 wikilink
   link_style: wikilink
-  # none | minimal | extended
+  # [可选，默认 minimal] none | minimal | extended
   frontmatter: minimal
-  # relative | wikilink
+  # [可选，默认 relative] relative | wikilink
   # Obsidian 中嵌入附件通常用 wikilink；普通 Markdown 用 relative
   # 只有 obsidian 可以配 wikilink
   attachment_style: wikilink
 
 structure:
-  # minimal | standard | domain | custom
+  # [必填] minimal | standard | domain | custom
   # minimal：只有笔记与附件
   # standard：增加收件箱
   # domain：在笔记目录下按领域分文件夹；领域子目录必须已经存在
   # custom：按用户已有目录习惯
   preset: standard
-  # 知识文档目录；笔记直接放在根目录时可用 "."
+  # [可选，默认 notes] 知识文档目录；笔记直接放在根目录时可用 "."
   notes_dir: notes
-  # 附件目录
+  # [可选，默认 attachments] 附件目录
   # `none` 表示不使用附件目录；其他值为知识库根目录内相对路径
   attachment_dir: attachments
 
 conventions:
-  # none | optional | required
+  # [可选，默认 optional] none | optional | required
   tags: optional
-  # 标题是否带编号
+  # [可选，默认 false] 标题是否带编号
   heading_numbering: false
 
 review:
-  # stable | slow | fast
+  # [可选，默认 slow] stable | slow | fast
   # stable：定义、经典理论、基础知识
   # slow：一般知识，可能缓慢变化
   # fast：政策、法规、价格、版本等时效性内容

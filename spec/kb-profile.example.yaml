@@ -1,42 +1,50 @@
 # kb-profile 契约示例（schema_version: 1）
+# 必填 6 项、可选 9 项；字段定义见同目录 kb-profile.md 第 4、5 节。
+# 最小可用配置 = 只保留下面 6 个必填字段；其余字段可删除并使用默认值。
 # 位置：知识库根目录 kb-profile.yaml
 # 说明：Setup 只写用户确认过的字段；Creator 对缺失的可选字段使用默认值。
 
+# 必填：契约版本
 schema_version: 1
 
 kb:
+  # 必填：知识库名称
   name: "个人知识库"
+  # 必填：主要写作语言
   language: zh-CN
+  # 可选，默认 knowledgebase-setup
   created_by: knowledgebase-setup
+  # 可选，默认空
   created_at: "2026-12-04"
 
 format:
-  # plain | obsidian | other
+  # 必填：plain | obsidian | other
   # plain 只能配 markdown 链接和 relative 附件；other 在 v1 中按保守规则处理
   platform: obsidian
-  # markdown | wikilink
+  # 必填：markdown | wikilink
   # 只有 obsidian 可以配 wikilink
   link_style: wikilink
-  # none | minimal | extended
+  # 可选，默认 minimal：none | minimal | extended
   frontmatter: minimal
-  # relative | wikilink
+  # 可选，默认 relative：relative | wikilink
   # 只有 obsidian 可以配 wikilink
   attachment_style: wikilink
 
 structure:
-  # minimal | standard | domain | custom
+  # 必填：minimal | standard | domain | custom
   # domain 要求 notes_dir 下已有领域子目录；缺失或非法时 Creator 按 custom 处理
   preset: standard
-  # 笔记直接放在知识库根目录时可用 "."
+  # 可选，默认 notes；笔记直接放在知识库根目录时可用 "."
   notes_dir: notes
+  # 可选，默认 attachments
   # `none` 表示不使用附件目录；其他值为知识库根目录内相对路径
   attachment_dir: attachments
 
 conventions:
-  # none | optional | required
+  # 可选，默认 optional：none | optional | required
   tags: optional
   heading_numbering: false
 
 review:
-  # stable | slow | fast
+  # 可选，默认 slow：stable | slow | fast
   default_volatility: slow

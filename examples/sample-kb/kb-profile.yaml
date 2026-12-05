@@ -1,0 +1,25 @@
+schema_version: 1
+
+kb:
+  name: "日常生活知识库"
+  language: zh-CN
+  created_by: knowledgebase-setup
+  created_at: "2026-12-05"
+
+format:
+  platform: obsidian
+  link_style: wikilink
+  frontmatter: minimal
+  attachment_style: wikilink
+
+structure:
+  preset: standard
+  notes_dir: notes
+  attachment_dir: attachments
+
+conventions:
+  tags: optional
+  heading_numbering: false
+
+review:
+  default_volatility: slow

@@ -4,6 +4,8 @@
 
 它不要求用户是程序员，也不要求先安装 Obsidian。生活常识、法律规则、历史阅读、心理学学习、科学科普、商业观察，都可以用同一套流程整理。
 
+> 第一次使用？直接看 [QUICKSTART.md](QUICKSTART.md)，三步跑通。想先看成品，打开 [examples/sample-kb/](examples/sample-kb/)。
+
 ## 适合谁
 
 - 第一次用 Agent 建知识库，不知道目录怎么放的人；
@@ -22,6 +24,8 @@
 两个 Skill 可以独立安装，也可以组合使用。组合使用时，唯一的数据契约是知识库根目录的 `kb-profile.yaml`；它们不互相调用，也不共享代码。
 
 ## 快速开始
+
+> 只想跑通流程？[QUICKSTART.md](QUICKSTART.md) 是压缩版；本节保留完整说明。
 
 ### 1. 安装
 
@@ -168,6 +172,8 @@ KnowledgeBaseCreator/
 │   ├── knowledgebase-setup/          建库与配置（运行时）
 │   └── knowledgebase-creator/        知识生产与审查（运行时）
 ├── spec/                             跨 Skill 契约与打包规则（不随 Skill 安装）
+├── examples/                         示例知识库（不随 Skill 安装）
+├── QUICKSTART.md
 ├── README.md
 ├── LICENSE
 ├── CHANGELOG.md
@@ -211,6 +217,9 @@ KnowledgeBaseCreator/
 | [spec/compatibility.md](spec/compatibility.md) | 向后兼容与升级规则 |
 | [spec/packaging.md](spec/packaging.md) | 运行时单元、自包含、安装与验收规则 |
 | [spec/kb-profile.example.yaml](spec/kb-profile.example.yaml) | 契约级完整示例 |
+| [QUICKSTART.md](QUICKSTART.md) | 三步上手：安装、建库、写第一篇，含最小可用配置 |
+| [examples/README.md](examples/README.md) | 示例知识库说明：如何查看、复制与自检 |
+| [examples/sample-kb/](examples/sample-kb/) | 成品示例知识库（Obsidian 双链，`standard` 预设） |
 | [LICENSE](LICENSE) | MIT 许可证 |
 | [CHANGELOG.md](CHANGELOG.md) | 版本变更记录 |
 | [tests/](tests/) | 单元测试与端到端冒烟（仓库级，不随 Skill 安装） |
@@ -232,6 +241,21 @@ KnowledgeBaseCreator/
 - 不包含模板占位符；
 - 不引用知识库中不存在的笔记；
 - 不把某一种目录结构写成唯一正确做法。
+
+### 维护示例知识库
+
+示例库位于 `examples/sample-kb/`，不随 Skill 安装，也不得被 Skill 反向引用。
+
+- `START-HERE.md` 必须与 `skills/knowledgebase-setup/assets/START-HERE.md` 逐字一致；
+- `kb-profile.yaml` 的共享字段值必须与两份示例配置一致；
+- 修改 README 的建库或写作 prompt 时，同步修改 `QUICKSTART.md`；
+- 提交前运行：
+
+```bash
+python skills/knowledgebase-creator/scripts/validate_markdown.py examples/sample-kb --strict
+python skills/knowledgebase-creator/scripts/check_internal_links.py examples/sample-kb --strict
+python -m unittest discover -s tests -t . -v
+```
 
 ### 增加领域规范
 
@@ -350,6 +374,7 @@ python -m unittest discover -s tests -t . -v
 | --- | --- |
 | Setup 建库、接管、结构预设、起始页 | 可用 |
 | `kb-profile.yaml` 写入与示例 | 可用 |
+| 新手引导（`QUICKSTART.md` + 示例知识库） | 可用；`examples/sample-kb` 通过两个脚本的 strict 检查 |
 | Creator 知识生产、证据记录、质量审查 | 可用 |
 | Creator 读取 `kb-profile.yaml` | 可用；校验最小字段、按维度应用优先级、无效组合回退；无 profile 时探测现有约定 |
 | `domain` 目录路由与 `target_dir` | 可用；仅在已存在的领域子目录中选择，不自动创建，无法唯一匹配时确认 |
@@ -386,7 +411,7 @@ Setup 不移动、不重命名、不覆盖已有笔记。Creator 默认创建新
 
 **我是小白，能直接用吗？**
 
-可以。按“快速开始”三步走：安装、建库、写第一篇。Setup 会用普通语言解释选项，不需要先学 Markdown 或目录设计。
+可以。按“快速开始”三步走：安装、建库、写第一篇；想更快，先看 [QUICKSTART.md](QUICKSTART.md)。Setup 会用普通语言解释选项，不需要先学 Markdown 或目录设计。
 
 **数据会上传到云端吗？**
 

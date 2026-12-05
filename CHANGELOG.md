@@ -13,6 +13,7 @@
 - 统一 Setup 与 Creator 的最小字段表述为“六项最小字段：`schema_version` 与 5 项配置字段（`kb.name`、`kb.language`、`format.platform`、`format.link_style`、`structure.preset`）”，并同步各文档中的字段数量口径。
 - README 版本更新为 0.3.2；补充 2026-12-05 维护者手工冒烟测试记录：Windows、Claude Code v2.1.337（Opus 5.5）、空工作区拉取 Skill、建库并完成两篇知识文档；未附运行日志，非仓库内自动化测试。示例说明改为概念、机制、比较、实践与技术五类，跨领域示例覆盖心理、生活、法律、历史、技术。
 - 新增仓库级 `tests/`（Python 标准库 `unittest`）：`validate_markdown.py` 与 `check_internal_links.py` 的边界单测、CLI 退出码/`--strict`/`--json` 契约、两份 kb-profile 示例一致性，以及不依赖 LLM 的“空目录 → Setup 建库 → Creator 写文档”端到端冒烟。新增 `.github/workflows/tests.yml`，在 Ubuntu 3.9/3.13 与 Windows 3.13 上执行语法检查与测试。
+- 新增根级 `QUICKSTART.md`（安装 → 建库 → 写第一篇，含 6 字段最小可用配置）与 `examples/sample-kb/`（Obsidian 双链示例库：起始页、profile、三篇知识文档、收件箱记录、SVG 附件与两篇可选证据记录）；两份 `kb-profile` 示例增加必填/可选注释；README、`spec/packaging.md` 与新增测试同步入口与检查。
 
 已知限制：
 
