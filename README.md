@@ -213,6 +213,8 @@ KnowledgeBaseCreator/
 | [spec/kb-profile.example.yaml](spec/kb-profile.example.yaml) | 契约级完整示例 |
 | [LICENSE](LICENSE) | MIT 许可证 |
 | [CHANGELOG.md](CHANGELOG.md) | 版本变更记录 |
+| [tests/](tests/) | 单元测试与端到端冒烟（仓库级，不随 Skill 安装） |
+| [.github/workflows/tests.yml](.github/workflows/tests.yml) | CI：语法检查与测试（Ubuntu 3.9/3.13、Windows 3.13） |
 
 这些仓库级文件服务于维护者、测试与发布，不属于任何 Skill 的运行时。
 
@@ -265,9 +267,10 @@ KnowledgeBaseCreator/
 ```bash
 python skills/knowledgebase-creator/scripts/validate_markdown.py skills/
 python skills/knowledgebase-creator/scripts/check_internal_links.py skills/
+python -m unittest discover -s tests -t . -v
 ```
 
-脚本通过只代表机械检查通过，不代表内容质量通过。
+脚本通过只代表机械检查通过，不代表内容质量通过。自动化测试位于仓库级 `tests/`，只用 Python 标准库，不随 Skill 安装；CI 在 Ubuntu 3.9/3.13 与 Windows 3.13 上运行语法检查与测试。
 
 ### 修改语言
 
@@ -355,12 +358,13 @@ python skills/knowledgebase-creator/scripts/check_internal_links.py skills/
 | Claude Code 安装与触发 | 已实测（2026-12-05，Windows，v2.1.337，Opus 5.5） |
 | 结构维护（批量重命名、孤立笔记、链接修复） | 后续版本 |
 | 心理学等专门领域规范 | 通用流程可用；专门规则后续补充 |
-| 自动化测试与插件清单 | 后续版本 |
+| 自动化测试（单元 + 端到端冒烟） | 可用；`tests/` 覆盖脚本边界、CLI 契约、kb-profile 示例一致性与“建库 → 写文档”的资产冒烟 |
+| 插件清单 | 后续版本 |
 
 已知限制：
 
-- 测试记录（维护者手工冒烟测试，2026-12-05）：Windows；Claude Code v2.1.337（Opus 5.5）；空工作区拉取 Skill、创建知识库并完成两篇知识文档；基础流程可用。写作风格与取舍仍需按个人知识库持续调教。该记录不是仓库内自动化测试，未附运行日志；后续版本补充自动化冒烟测试。
-- 自动化测试与插件清单仍未建立；心理学等专门领域规范尚未单独成章。
+- 手工验收记录（2026-12-05）：Windows；Claude Code v2.1.337（Opus 5.5）；空工作区拉取 Skill、创建知识库并完成两篇知识文档；基础流程可用。该记录不附运行日志。仓库内已有不依赖 LLM 的自动冒烟测试，但它只验证资产与脚本契约，不替代真实 Agent 会话验收。
+- 插件清单尚未建立；心理学等专门领域规范尚未单独成章。自动测试不验证 Creator 的推理、证据判断与写作质量。
 
 ## 常见问题
 

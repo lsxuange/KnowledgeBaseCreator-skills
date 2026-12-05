@@ -74,7 +74,7 @@ CHANGELOG.md
 .gitignore
 ```
 
-其中 docs/、tests/、.github/ 为预留路径，当前仓库可能尚未创建；README 的目录树只列当前存在的文件。
+其中 `docs/` 仍为预留路径；`tests/` 与 `.github/` 已建立，分别存放仓库级自动化测试与 CI 配置。它们不随 Skill 发布，Skill 也不得反向引用。
 
 它们可以引用两个 Skill，但两个 Skill 不得反向引用它们。
 
@@ -84,4 +84,5 @@ CHANGELOG.md
 - 分别复制每个 Skill 到临时 skills 目录，确认可加载；
 - 确认 `SKILL.md` 的 `name` 与目录名一致；
 - 确认脚本在 Skill 目录下可运行，或在无 Python 时有降级说明；
-- 确认没有从 Skill 指向 `spec/`、`docs/`、`tests/` 的链接。
+- 确认没有从 Skill 指向 `spec/`、`docs/`、`tests/` 的链接；
+- 在仓库根目录运行 `python -m unittest discover -s tests -t . -v`，确认脚本契约与资产冒烟通过。
