@@ -2,7 +2,7 @@
 
 ## 1. 文档目的
 
-本文定义 KnowledgeBaseCreator 生成 Obsidian 知识文档时应遵循的格式、元数据、链接、命名和组织规范。
+本文定义 KnowledgeBaseCreator 生成 Obsidian 知识文档时应遵循的格式、元数据的平台表示、链接、命名和组织规范。
 
 目标是确保生成的知识文档：
 
@@ -16,14 +16,14 @@
 
 本规范主要约束新建文档；授权的原位修改只适用其中的格式规则，不改变 `SKILL.md` §3.1 的授权边界。
 
-本规范只定义 Obsidian 文档的表示形式，包括元数据、链接、命名、正文格式和文件保护。它不定义 Input Role、Source Type、Claim Type、E0–E3 或 Claim 级领域归属（以 `evidence-standard.md` 为准），不定义各领域专业要求（以 `domain-standard.md` 为准），也不判定文档质量状态（以 `quality-review-workflow.md` 为准）。
+本规范只定义 Obsidian 文档的表示形式，包括元数据的平台表示、链接、命名、正文格式和文件保护。它不定义 Input Role、Source Type、Claim Type、E0–E3 或 Claim 级领域归属（以 `evidence-standard.md` 为准），不定义各领域专业要求（以 `domain-standard.md` 为准），也不判定文档质量状态（以 `quality-review-workflow.md` 为准）。
 
 ### 1.1 在格式体系中的位置
 
 本文件是 `format-standard.md` 的 Obsidian 叠加层，只在解析结果为 `platform: obsidian` 时加载。
 
 - 平台选择、`kb-profile.yaml` 解析、链接风格、Frontmatter 策略、附件策略、命名与文件安全的一般规则，以 `format-standard.md` 为准。
-- 本文件负责 Obsidian 平台内的具体表示与细化，包括 Wikilink 语法、YAML 字段细则、嵌入、标签、Callout、块引用和 Obsidian 扩展语法。
+- 本文件负责 Obsidian 平台内的具体表示与细化，包括 Wikilink 语法、YAML 平台行为、嵌入、Obsidian 标签语法、Callout、块引用和 Obsidian 扩展语法。
 - 与 `format-standard.md` 冲突时，平台与通用策略以 `format-standard.md` 为准；在 Obsidian 平台内部的具体语法细节，以本文件为准。
 - `platform: plain` 或 `platform: other` 时不加载本文件，也不要求 Obsidian 特有语法。
 
@@ -117,131 +117,36 @@ tags:
 
 如果存在统一规范，必须沿用。
 
-在 `minimal` 或 `extended` 下，如果没有更具体的字段规范，采用与策略一致的最小化字段集合，不强制引入复杂字段。
+字段集合与使用条件按 `format-standard.md` §7 执行；标签策略按该文件 §7.8 与 §10.3 处理，不强制引入复杂字段。
 
-### 3.3 推荐字段
+### 3.3 字段定义归属
 
-以下字段只在 `frontmatter: minimal` 或 `extended` 时作为可选参考集合，不代表每篇文档都必须包含；`frontmatter: none` 时不使用本节字段。
+字段集合、含义、类型与适用档位，统一以 `format-standard.md` 第 7 节为准；`tags` 的标签策略见该文件 §10.3。本节不重新定义字段，也不列字段清单；`frontmatter: none` 时不使用任何字段。
 
-| 字段    | 类型          | 用途         | 建议                     |
-| ------- | ------------- | ------------ | ------------------------ |
-| title   | String        | 文档显示标题 | 推荐                     |
-| aliases | List          | 文档别名     | 有别名时使用             |
-| tags    | List          | 文档标签     | 确有分类价值时使用       |
-| created | Date          | 创建日期     | 知识库已有该习惯时使用   |
-| updated | Date          | 更新时间     | 知识库已有该习惯时使用   |
-| source  | String / List | 主要资料来源 | 有明确来源记录需求时使用 |
-| status  | String        | 文档状态     | 知识库已有状态管理时使用 |
+需要判断某个字段是否添加时，按 `format-standard.md` §7.1–§7.6 的档位规则和现有知识库约定执行。
 
-不得将以上字段全部作为强制要求。
+### 3.4 Obsidian 平台特有的字段行为
 
-### 3.4 字段使用规范
+以下只描述字段在 Obsidian 中的表现，不改变 `format-standard.md` §7 的定义：
 
-#### title
-
-用于定义文档的显示标题。
-
-示例：
-
-```yaml
-title: Linux Namespace
-```
-
-如果文件名本身已经能够清晰表达标题，是否保留 title 字段应遵循知识库现有约定。
-
-#### aliases
-
-用于定义同一知识主题的其他名称。
-
-示例：
-
-```yaml
-aliases:
-  - 命名空间
-  - Linux 命名空间
-```
-
-只有确实存在有价值的别名时才使用。
-
-不要将普通关联概念当作别名。
-
-#### tags
-
-用于辅助分类和检索。
-
-示例：
-
-```yaml
-tags:
-  - technology
-  - operating-system
-  - linux
-```
-
-标签应遵循现有知识库的命名体系。
-
-如果没有既定体系，优先采用简洁、稳定的分类标签。
-
-不得为每个具体知识点都创建一个新标签。
-
-#### created 和 updated
-
-用于记录文档创建和更新时间。
-
-示例：
-
-```yaml
-created: 2026-12-03
-updated: 2026-12-03
-```
-
-要求：
-
-- 使用真实日期。
-- 不得伪造创建时间。
-- 如果无法确认时间，不要编造。
-- 是否自动更新 updated，应遵循知识库现有维护习惯。
-
-#### source
-
-用于记录文档的主要资料来源。
-
-示例：
-
-```yaml
-source:
-  - 官方技术文档
-  - 相关研究论文
-```
-
-如果正文已经具备完整引用，且知识库没有 source 字段约定，可以不额外添加。
-
-`source` 只表示文档层面的资料来源，不是证据等级字段，也不替代 Claim 级证据记录。不得为单个来源评定 E0–E3，也不得在 YAML 中维护 Claim-Evidence 对应表；Claim 级记录按 `evidence-standard.md` §13 在文档内部或研究记录中维护。
-
-#### status
-
-只有在知识库存在文档状态管理需求时才使用。
-
-例如：
-
-```yaml
-status: draft
-```
-
-不得为了形式统一而给所有文档增加状态字段。
+- `aliases` 参与 Obsidian 的链接建议与搜索；只有在别名真实存在时使用，才能帮助定位同一主题。
+- `tags` 会被标签面板与搜索识别；层级标签用 `/` 表示（见 §6.3）。
+- `description` 在 Obsidian 中没有内建语义，只作为检索辅助字段存在，也不会自动显示为文档简介。
+- `created`、`updated` 在 Obsidian 中没有内建生命周期语义，Obsidian 不会自动维护；是否更新按知识库现有习惯执行。
+- YAML 属性面板会按字段类型显示文本、列表或日期等；日期字段在文件内仍应写 `YYYY-MM-DD`，不要依赖面板格式化。面板可能调整键顺序或引号形式，这不算字段含义改变；不要依赖属性面板自动补写日期或元数据。
 
 ### 3.5 YAML 质量检查
 
-生成文档后检查：
+生成文档后检查（字段含义与适用条件以 `format-standard.md` §7 与 §10.3 为准）：
 
 - YAML 是否位于文件开头。
 - 分隔符是否完整。
-- 字段名称是否符合现有约定。
-- 数据类型是否正确。
+- 字段名称、类型与适用档位是否符合 `format-standard.md` §7 和现有约定。
 - 列表缩进是否正确。
 - 是否存在重复字段。
 - 是否存在虚构元数据。
 - 是否存在与正文不一致的元数据。
+- 如使用日期字段，是否符合 `YYYY-MM-DD`，且没有根据文件修改时间推断创建日期。
 
 ## 4. 文件命名规范
 
@@ -441,12 +346,11 @@ Docker 通过 Linux 内核提供的 [[Linux Namespace]] 和 [[Linux Cgroups]] �
 
 ### 6.2 标签使用原则
 
-- 优先沿用已有标签。
-- 使用具有稳定分类价值的标签。
-- 避免过度细分。
-- 避免同义标签重复。
-- 避免创建仅适用于单篇文档的临时标签。
-- 不要将所有正文关键词都转化为标签。
+标签是否使用、数量与命名体系，按 `format-standard.md` §7（字段类型）与 §10.3（标签策略）执行，本节不重复定义。在 Obsidian 平台内还需注意：
+
+- 标签会被标签面板与搜索识别，必要时可按标签浏览。
+- 层级标签使用 `/` 表示（见 §6.3）。
+- 标签不建立笔记之间的知识关系；需要建立关系时使用 Wikilink（见 §6.4）。
 
 ### 6.3 标签层级
 
@@ -873,12 +777,12 @@ title: 示例主题
 
 ### YAML
 
-- Frontmatter 格式正确。
-- 字段符合知识库现有规范。
+- Frontmatter 格式正确，且符合解析出的档位与 `format-standard.md` §7。
+- 字段名称、类型与适用档位符合 §7；`tags` 的标签策略符合 §10.3 和知识库现有规范。
 - 不存在虚构元数据。
 - 不存在重复字段。
-- 字段类型正确。
-- `source` 未被用作来源证据等级，也未记录 E0–E3。
+- 如使用日期字段，符合 `YYYY-MM-DD`，且未根据文件修改时间推断创建日期。
+- `source`（如使用）未被用作来源证据等级，也未记录 E0–E3。
 
 ### 文件命名
 

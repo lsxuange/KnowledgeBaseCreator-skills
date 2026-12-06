@@ -33,6 +33,8 @@
 - 平台：用户明确指令 > `.obsidian/` 或稳定的 Obsidian 语法标记 > profile > 默认。
 - 链接、Frontmatter、附件：用户明确指令 > 至少三篇同类笔记的稳定约定 > profile > 默认。
 
+Frontmatter 字段中的标签策略以 §7.8 的 `tags: none` 限定为准。
+
 `.obsidian/` 是平台强信号，即使目录为空也判定为 `obsidian`；空目录不自动决定链接、Frontmatter 或附件。profile 写 `plain` 或 `other` 但存在 `.obsidian/` 或稳定 Obsidian 语法时，平台改为 `obsidian` 并报告冲突。单篇笔记的偶然写法不覆盖 profile。如果最终平台仍为 `plain` 或 `other`，`wikilink` 链接或附件按平台约束回退：链接用 Markdown，附件用相对路径，不输出 Wikilink。
 
 ### 2.2 与 Obsidian 标准的关系
@@ -40,7 +42,8 @@
 `obsidian-standard.md` 是 Obsidian 平台的叠加规范，只在解析结果为 `platform: obsidian` 时加载。
 
 - 通用格式选择、profile 解析、平台判定、Frontmatter 策略、链接风格、附件策略、命名与文件安全：以本文件为准。
-- Obsidian 特有表示与细化（Wikilink 语法、嵌入、标签、Callout、块引用等）：以 `obsidian-standard.md` 为准。
+- Obsidian 特有表示与细化（Wikilink 语法、嵌入、Obsidian 标签语法与层级、Callout、块引用等）：以 `obsidian-standard.md` 为准。
+- 文档级元数据字段的名称、类型与适用档位以本文件 §7 为准（`tags` 字段类型见 §7.1）；`tags` 的标签策略以 §10.3 为准；`obsidian-standard.md` 只描述这些字段在 Obsidian 中的平台行为。
 - 两者冲突时，平台与通用策略以本文件为准；在 Obsidian 平台内部的具体语法细节以 `obsidian-standard.md` 为准。
 
 `platform: plain` 或 `other` 时，不加载 `obsidian-standard.md`，也不要求 Obsidian 特有语法。
@@ -197,7 +200,7 @@ format:
 - 内部链接按 `link_style`：
   - `wikilink`：使用 `[[笔记名]]`、`[[笔记名|显示文本]]`、`[[笔记名#标题]]`；
   - `markdown`：使用相对路径 Markdown 链接。
-- Frontmatter 按第 7 节策略；YAML 字段细节参考 `obsidian-standard.md`。
+- Frontmatter 按第 7 节策略；字段定义见第 7 节，Obsidian 平台特有的 YAML 行为参考 `obsidian-standard.md`。
 - 附件按第 9 节策略；`wikilink` 可使用 `![[文件]]`，`relative` 使用 `![](路径)`。
 - 可以使用 Obsidian 扩展语法，但只在确有需要时使用；不假设插件、主题或第三方扩展存在。
 - 不创建 `.obsidian/` 目录。
@@ -228,33 +231,65 @@ format:
 
 ## 7. Frontmatter 策略
 
-### 7.1 none
+本节是文档级元数据字段（名称、类型、适用档位）的唯一权威；`tags` 的标签策略归 §10.3，本节只定义 `tags` 字段类型，不定义其策略。`obsidian-standard.md` 只描述这些字段在 Obsidian 中的平台行为，不重新定义字段。模板、示例和工作流只引用本节，不另立字段规则。
+
+### 7.1 基础字段集合
+
+基础元数据是本节定义的最小范围，按档位与现有约定选用，不要求每篇文档全部包含：
+
+| 字段 | 类型 | 适用档位 | 含义 | 使用条件 |
+| --- | --- | --- | --- | --- |
+| `title` | String | minimal、extended | 文档标题 | 推荐使用；与正文一级标题或文件名语义一致 |
+| `description` | String | minimal；extended 仅当现有集合已包含或用户明确要求 | 文档主题与覆盖范围的简洁说明 | 可选，不设为必填；只在有真实内容可写时使用，不代替正文摘要 |
+| `aliases` | List | minimal、extended | 同一知识主题的其他真实名称 | 可选；仅确有别名时使用，不把关联概念当作别名 |
+| `tags` | List | minimal、extended | 分类与检索标签 | 按 `conventions.tags` 执行（见 §10.3） |
+| `created` | Date | minimal、extended | 文档首次创建日期 | 仅在知识库已有日期字段习惯时使用 |
+| `updated` | Date | minimal、extended | 最近一次实质性内容修改日期 | 仅在知识库已有日期字段习惯时使用 |
+
+`source`、`status` 等扩展字段不属于基础字段，不因任一档位（minimal 或 extended）默认添加。只有现有知识库的字段集合已经包含同名或同义字段时才沿用；`minimal` 下可以沿用现有集合中的字段，但不主动新增。`source` 通常为 String 或 List，`status` 通常为 String；具体类型与字段命名沿用现有知识库约定。`source` 只是文档层面的资料来源，不替代 Claim 级证据记录（按 `evidence-standard.md`）；`status` 只反映已有状态管理，不用于表达质量状态或 E0–E3。
+
+### 7.2 日期字段
+
+- 日期统一使用 `YYYY-MM-DD`。
+- `created` 表示首次创建日期，创建后不随内容修改改变。
+- `updated` 表示最近一次实质性内容修改的日期；只在实际内容变化时更新，仅格式微调（例如调整空格、换行或链接显示文本）不更新。
+- 不得根据文件系统修改时间推断文档创建日期。
+- 无法确认真实日期时，省略该字段或向用户询问，不编造日期。
+- 是否使用日期字段由知识库现有习惯决定；新增文档不强制添加。
+
+### 7.3 标签与 aliases
+
+`tags` 的使用由 `conventions.tags` 的 `none / optional / required` 策略决定，具体标签策略见 §10.3；不得为凑数编造标签。Obsidian 标签语法、层级和标签面板行为见 `obsidian-standard.md`。
+
+`aliases`：
+
+- 保留为可选字段，不因本次调整删除或改名。
+- 只记录同一知识主题的真实别名（常见缩写、全称、译名等）。
+- 不把相关概念、上位概念或标签当作别名。
+
+### 7.4 none
 
 - 不写 YAML Frontmatter。
 - 如果模板包含 YAML，删除后再写入成稿。
 - 如果现有笔记已经稳定使用 YAML，现有约定优先；报告冲突，不擅自删除已有字段。
 - 缺少 YAML 不是格式问题。
 
-### 7.2 minimal
+### 7.5 minimal
 
-推荐只使用有实际价值的字段：
+- 推荐使用具有实际价值的基础字段，但不强制全部包含。
+- `title` 推荐使用；`description`、`aliases` 按需使用；`tags` 按 `conventions.tags` 执行；`created`、`updated` 仅在知识库已有该习惯时使用。
+- 不新增 `source`、`status`；仅当现有集合已包含时沿用；不为满足字段数量编造内容。
+- 字段含义与使用条件见 §7.1–§7.3；`tags` 的标签策略见 §10.3。
 
-- `title`：文档标题；
-- `aliases`：确有别名时使用；
-- `tags`：确有分类价值时使用。
+### 7.6 extended
 
-不强制添加 `created`、`updated`、`source`、`status`；只有现有知识库已经使用时才沿用。
-
-### 7.3 extended
-
-- 沿用现有知识库的字段集合与命名；
-- 可以包含现有约定中的 `created`、`updated`、`source`、`status` 等字段；
-- 不虚构日期、来源或状态；
-- 不引入知识库中不存在的新字段体系；
-- 不在 YAML 中记录 Claim 级 E0–E3，也不把 E 等级作为标签或分类字段；
+- 沿用现有知识库的字段集合与命名，不擅自引入新的元数据体系。
+- 可以包含现有约定中的 `created`、`updated`、`source`、`status` 等字段；`description` 仅在现有集合已包含或用户明确要求时使用。
+- 不虚构日期、来源或状态。
+- 不在 YAML 中记录 Claim 级 E0–E3，也不把 E 等级作为标签或分类字段。
 - `source` 只是文档层面的资料来源，不替代 Claim-Evidence 记录。
 
-### 7.4 通用 YAML 要求
+### 7.7 通用 YAML 要求
 
 - YAML 位于文件最前面，使用 `---` 包裹；
 - 字段名与现有约定一致；
@@ -262,6 +297,19 @@ format:
 - 不出现重复字段；
 - 字符串引号完整；
 - 不把正文写入 Frontmatter。
+
+### 7.8 冲突裁决
+
+Frontmatter 字段按以下顺序裁决：
+
+1. 用户在当前任务中的明确指令；
+2. 知识库中已经形成的稳定字段约定；
+3. `kb-profile.yaml`（profile 只能选择档位和标签策略，不单独定义字段集合）；
+4. 本节的默认规则。
+
+现有约定与 profile 冲突时，以现有约定为准，并在报告中说明；不修改 profile，不静默改写已有笔记。不得为了满足字段数量、标签数量或形式统一而编造内容。
+
+`conventions.tags: none` 是对第 2–3 项的限定：标签策略为 `none` 时不添加 `tags`，即使现有笔记稳定使用标签；此时将 profile 与现有约定的冲突报告给用户并等待裁决，不静默添加。用户在当前任务中明确要求添加标签的，按第 1 项执行。
 
 ## 8. 内部链接策略
 
@@ -355,9 +403,20 @@ format:
 
 ### 10.3 标签
 
+字段类型与适用档位见 §7.1；本节定义标签策略，不定义字段类型。
+
 - `tags: none`：不添加标签；
 - `tags: optional`：只在有实际分类价值时添加；
 - `tags: required`：每篇文档应有有意义的标签，但不得为了满足数量而编造分类；无法合理归类时，向用户说明，不强行添加。
+
+在需要添加标签时（`optional` 或 `required`），标签治理遵循：
+
+- 优先沿用已有标签；
+- 使用具有稳定分类价值的标签；
+- 避免过度细分；
+- 避免同义标签重复；
+- 避免创建仅适用于单篇文档的临时标签；
+- 不要将所有正文关键词都转化为标签。
 
 ### 10.4 文件安全
 
@@ -400,8 +459,8 @@ format:
 按解析结果检查：
 
 - `frontmatter: none`：不因缺少 YAML 扣分；出现 YAML 时检查是否为既有约定。
-- `frontmatter: minimal`：检查字段是否少而有效。
-- `frontmatter: extended`：检查字段是否符合现有约定，是否存在虚构元数据。
+- `frontmatter: minimal`：检查字段是否少而有效；`description`、`created`、`updated` 是否有真实依据（`description` 不代替正文摘要，`created` 不从文件修改时间推断）；日期字段是否符合 `YYYY-MM-DD`。
+- `frontmatter: extended`：检查字段是否符合现有约定，是否存在虚构元数据；日期字段是否符合 `YYYY-MM-DD`，`description` 是否仅在现有集合已包含或用户明确要求时出现。
 - `link_style: markdown`：检查相对路径、目标存在性和锚点；不要求 Wikilink。
 - `link_style: wikilink`：检查 Wikilink 语法、重名和目标；不把未创建目标当作已存在。
 - `platform: plain` 或 `other`：出现 `[[...]]`、`![[...]]`、块引用或 Callout 时，标记为平台不兼容。

@@ -120,6 +120,8 @@ Setup 只建立结构和约定；Creator 才生产知识内容。两者分开，
 | 平台 | 用户指令 → `.obsidian/` 或稳定 Obsidian 语法 → profile → 默认 |
 | 链接、Frontmatter、附件 | 用户指令 → 至少三篇同类笔记的稳定约定 → profile → 默认 |
 
+标签策略是例外：`conventions.tags: none` 时不添加 tags；现有笔记与该设置冲突时报告并等待用户裁决。详见 [format-standard.md](skills/knowledgebase-creator/references/standards/format-standard.md) §7.8 与 §10.3。
+
 解析与降级规则：
 
 - 最小字段共六项：`schema_version` 与 5 项配置字段（`kb.name`、`kb.language`、`format.platform`、`format.link_style`、`structure.preset`）；缺失的可选字段使用默认值。
@@ -200,7 +202,7 @@ KnowledgeBaseCreator/
 | [references/standards/evidence-standard.md](skills/knowledgebase-creator/references/standards/evidence-standard.md) | Input Role、Source Type、Claim 类型、E0–E3、领域归属与证据记录 |
 | [references/standards/domain-standard.md](skills/knowledgebase-creator/references/standards/domain-standard.md) | 领域专业判断要求（当前含技术、法律、历史、科学、哲学、日常生活） |
 | [references/standards/format-standard.md](skills/knowledgebase-creator/references/standards/format-standard.md) | 格式配置唯一权威：读取 `kb-profile.yaml`、平台判定、Frontmatter/链接/附件策略与命名安全 |
-| [references/standards/obsidian-standard.md](skills/knowledgebase-creator/references/standards/obsidian-standard.md) | Obsidian 叠加层：仅在 `platform: obsidian` 时细化 Wikilink、YAML、嵌入、标签与正文格式 |
+| [references/standards/obsidian-standard.md](skills/knowledgebase-creator/references/standards/obsidian-standard.md) | Obsidian 叠加层：仅在 `platform: obsidian` 时细化 Wikilink、YAML 平台行为、嵌入、Obsidian 标签语法与正文格式 |
 | [references/workflows/research-workflow.md](skills/knowledgebase-creator/references/workflows/research-workflow.md) | 检索、核验、Claim-Evidence 关系与初步 E 评估 |
 | [references/workflows/content-production-workflow.md](skills/knowledgebase-creator/references/workflows/content-production-workflow.md) | 把研究结果写成文档 |
 | [references/workflows/quality-review-workflow.md](skills/knowledgebase-creator/references/workflows/quality-review-workflow.md) | 八维审查、严重度判定、最终 E 等级与 PASS/CONDITIONAL/FAIL |

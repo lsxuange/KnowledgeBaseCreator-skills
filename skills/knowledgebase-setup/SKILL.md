@@ -49,7 +49,7 @@ description: 在用户指定目录中创建或接管一个 Markdown 知识库：
 1. **判定模式**：新建知识库，还是接管已有知识库。
 2. **澄清需求**：用途、主要知识领域、语言、格式偏好（Obsidian / 普通 Markdown / 其他）、链接风格、结构偏好。
 3. **探测约定**（接管时）：`.obsidian/`、Wikilink、Frontmatter 字段、目录层级、文件命名、附件位置、既有 profile。
-4. **提出方案**：目录树、命名规则、链接风格、最小 Frontmatter、附件目录、`kb-profile` 字段；同时说明不会做什么。
+4. **提出方案**：目录树、命名规则、链接风格、Frontmatter 档位（none / minimal / extended）、附件目录、`kb-profile` 字段；同时说明不会做什么。
 5. **逐项确认**：展示将创建的每个目录与文件；用户确认后才执行。
 6. **创建骨架**：创建确认项与 `START-HERE.md`；经同意后写入 `kb-profile.yaml`。
 7. **验证与交接**：列出实际创建路径、检测到的既有约定、跳过项与未持久化约定，并说明如何继续使用 Creator。
@@ -90,6 +90,8 @@ structure:
 | `conventions.tags` | `optional` | `none` / `optional` / `required` |
 | `conventions.heading_numbering` | `false` | 标题是否带编号 |
 | `review.default_volatility` | `slow` | `stable` / `slow` / `fast` |
+
+`format.frontmatter` 只选择档位；组合安装时，文档级字段定义与 `knowledgebase-creator` 的 `format-standard.md` §7 对齐；独立运行时按知识库现有字段约定与所选档位确认执行，不读取 Creator 文件。本 Skill 不重复定义字段规则。
 
 完整示例见 `assets/kb-profile.example.yaml`。只写入用户确认过的字段；不因“字段完整”而补写用户未同意的内容。
 

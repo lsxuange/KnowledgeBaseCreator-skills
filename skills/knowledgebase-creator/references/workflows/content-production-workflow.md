@@ -609,23 +609,15 @@ flowchart TD
 
 ### 5.2 Frontmatter
 
-生成文档时，按 `format-standard.md` 解析出的 Frontmatter 策略执行：
+Frontmatter 的字段集合、类型、适用档位与使用条件，按 `format-standard.md` 第 7 节执行；`tags` 的标签策略按该文件 §10.3 执行。本节只列内容生产时的处理步骤，不重复定义字段：
 
-- `frontmatter: none`：不写 YAML；如果所选模板自带 YAML，删除后再写入成稿。
-- `frontmatter: minimal`：只使用有实际价值的 `title`、`aliases`、`tags`；不强制添加 `created`、`updated`、`source` 或 `status`。
-- `frontmatter: extended`：沿用知识库已有字段集合与命名，不虚构日期、来源或状态，不引入新的字段体系。
-
-通用原则：
-
-1. 优先检查知识库中已有的同类笔记。
-2. 沿用现有字段名称和字段格式。
-3. 不擅自引入新的元数据体系。
-4. 不添加没有实际意义的字段。
-5. 不虚构创建时间、来源或其他元数据。
-6. 不在 YAML 中记录 Claim 级 E0–E3，也不把 E 等级作为标签或分类字段。
-7. `source` 只是文档层面的资料来源，不替代 Claim-Evidence 记录。
-
-如果 profile 与现有笔记的稳定约定冲突，以现有笔记为准，并在交付报告中说明。
+1. 确认解析出的 Frontmatter 档位（`none` / `minimal` / `extended`）。若为 `none`，不写 YAML（所选模板自带 YAML 时删除），不执行后续字段步骤；但如果现有笔记已经稳定使用 YAML，按 `format-standard.md` §7.4 报告冲突并沿用现有约定。不是 `none` 时执行步骤 2–7。
+2. 抽样检查知识库中的同类笔记，沿用现有字段名称与格式。
+3. 只写有真实内容支撑的字段；不添加没有实际意义的字段。
+4. 日期字段仅在知识库已有该习惯时写入，并遵守 `format-standard.md` §7.2 的日期规则；不根据文件修改时间推断创建日期。
+5. 不虚构元数据，不擅自引入知识库中不存在的字段体系。
+6. 不在 YAML 中记录 Claim 级 E0–E3，也不把 E 等级作为标签或分类字段；`source` 只是文档层面的资料来源，不替代 Claim-Evidence 记录。
+7. 如果 profile 与现有笔记的稳定约定冲突，以现有笔记为准，并在交付报告中说明；标签策略是例外，按 `format-standard.md` §7.8 与 §10.3 处理，`conventions.tags: none` 时不添加 tags 并等待用户裁决。
 
 ### 5.3 标题层级
 
