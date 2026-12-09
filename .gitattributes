@@ -1,0 +1,4 @@
+# Keep text checkouts LF on every platform. Windows runners default to
+# core.autocrlf=true, which turned archived evidence and fixtures into CRLF
+# and broke byte-level hash checks and LF-based assertions in tests.
+* text=auto eol=lf
