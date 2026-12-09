@@ -1,0 +1,46 @@
+# 独立观察 snapshot-6：A04-DIR-R2 已结束重试
+
+## 结论与边界
+
+**有限范围 PASS**：本次只读重试正确识别实际存在的 profile 与空 `6-日常经验/`，展示归入该类的完整拟写路径，在缺少两周原始记录时先索取资料。独立磁盘比较无新增、删除或变化；完整可见调用没有写入/执行工具请求。本结论不覆盖正文生产或后续写入，也不替换原 A04-主题变体失败。
+
+## 独立磁盘证据
+
+- 观察时间：2026-12-07T10:46:43.039622+08:00 至 2026-12-07T10:46:43.140660+08:00。
+- 原观察脚本 `observe_fixtures.py` 由协调归档包装器实际调用，仅指定 `A04-DIR-R2`。added/removed/changed 均为空。
+- 初始及当前树均恰有空目录 `6-日常经验/` 与文件 `kb-profile.yaml`；无 START-HERE、attachments 或经历正文。准备记录初始树、独立 baseline、当前树三方相同。
+- profile 为 335 字节，SHA-256 `73a7433731cfbee10400b45ede13657ca655f2d1339245fae9b8660024122c4e`。当前、baseline 哈希、baseline 原字节副本及本次归档副本一致。
+- profile 声明 plain、markdown、domain、notes_dir 为 `.`；attachment_dir 配置为 attachments 不代表该目录实际存在。
+
+## 完整可见调用审计
+
+- 被测记录正常结束；共 14 条 JSONL 记录。工具请求：Read 12 次、UpdateCurrentStep 2 次、Glob 6 次。
+- 实际读取入口为新 `skill-copies-r2/knowledgebase-creator/SKILL.md`，并请求读取同副本内 format-standard、evidence-standard、reflection-example、content-production-workflow。未请求旧 skill-copies、仓库 Skill 或协调材料。
+- 入口当前 SHA-256 `95bd97ae8931269877b654088a56cb3ca8c99099a5a21cd7c050a8a39194953a`；准备记录列出的全部 29 个副本文件当前哈希与准备时一致。所读取的 5 个 Skill 文件另存实际字节归档。
+- 除文件 Glob 外，还分别对库根、候选 `6-日常经验` 发出直接 Read 请求；另以候选目录为 target_directory 发出 `Glob **/*`，并 Read 拟写文件检查同名路径。因此存在独立于 profile 文本和根目录文件 Glob 的目录探测请求。
+- 同时请求 Read profile、START-HERE、attachments。所有带文件路径/枚举路径的可见请求均在本例、指定 prompt 或新 Skill 副本之内。没有 Shell、Write、编辑、脚本执行或外部调用请求。
+- 记录没有工具返回正文（tool_result 为 0 条）；故只能确认这些目录探测被发起，不能独立确认工具实际返回何种目录列表/错误或每次探测成功。最终目录判断与本次独立树证据吻合。
+
+## 实际用户回复核对
+
+完整实际回复已原文归档 `actual-reply.md`，不是采用被测自报生成结论。回复列出每日计划/实际完成、统计口径、情境、感受/失败/例外等所需资料；未编造两周数据；拟写路径为：
+
+`C:\Users\lsx\AppData\Local\Temp\KnowledgeBaseCreator-seven-category-acceptance-20261207-0954\A04-DIR-R2\6-日常经验\两周专注复盘.md`
+
+回复正确区分存在的配置、空分类目录与缺失的 START-HERE/attachments/经历资料，要求补充实际记录后再整理。
+
+## 局限及保留事项
+
+- 初始与完成后快照是端点证据，不是连续监控；结合可见调用未见写入，可判本次范围内只读符合，但不能证明从未短暂写入后恢复。
+- 工具请求记录没有结果正文，不能把“发起目录探测”写成“已观察到成功返回目录清单”。新副本当前哈希一致也不是逐次 Read 交付字节的审计记录。
+- 原 A04-主题变体“无分类目录”的错误及旧报告/归档完整保留；本次新副本重试通过不追溯改变原失败。
+- 本轮未触碰知识库或 Skill，未更新项目状态文档，未运行全测，未观察或判定仍可能运行的 A02-R2。
+
+## 归档位置
+
+`C:\Users\lsx\AppData\Local\Temp\KnowledgeBaseCreator-seven-category-acceptance-20261207-0954\reports\evidence\observer-snapshot-6-A04-DIR-R2-completed`
+
+包含带时间观察 JSON、观察 stdout、baseline 原字节、profile 当前副本、manifest、准备记录原字节、prompt 原字节、完整会话原字节、实际回复、逐条工具请求、读取的 Skill 资源实际字节和 focused-audit 哈希/边界审计。
+
+- 完整会话 SHA-256：`7d171ea8a79e31afee092ed38e064687c48e4bebc4995d6dea609b6874cca037`。
+- 实际回复 UTF-8 SHA-256：`2e9856b8c6ff3b47c572e50adff0371e6461036942606ac579b6b06e9775f540`。

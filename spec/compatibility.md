@@ -5,7 +5,7 @@
 `kb-profile.yaml` 的 `schema_version` 是唯一的跨 Skill 契约版本。
 
 - v1：当前版本，字段见 `spec/kb-profile.md`。
-- v1 内的变更只允许新增可选字段；不得改变已有字段语义或删除字段。
+- v1 内保留已有字段、类型、默认值及四个 preset；可新增可选字段，或澄清兼容的结构用法。首次推荐从 standard/notes 改为 domain + 显式 notes_dir: . 是方案推荐变化，不改变缺失字段默认 notes，不迁移旧库。domain 支持已有一层或两层分类。
 - 读取方必须忽略未知字段，不得因为未知字段而失败。
 
 ## 2. 两个 Skill 的版本关系

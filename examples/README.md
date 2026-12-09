@@ -1,39 +1,31 @@
 # 示例知识库
 
-这里有一个可以直接打开的成品知识库：`sample-kb/`。它是“建库并写完几篇”之后的快照，用来先看效果，不是模板，也不随 Skill 安装。
+## 两种布局
 
-## 30 秒看什么
+新默认成品是 [seven-category-kb](seven-category-kb/START-HERE.md)：根目录七类及五个技能子类，配置v1、domain、显式notes_dir为`.`，使用普通Markdown相对链接。12篇成品各含请求、可获得输入、实质内容、归档三维、处理重点与局限。五技能子类各一篇，其余六类各一篇，另有一篇跨类表达比较，只归档一次。
 
-1. `sample-kb/START-HERE.md`：建库时复制到知识库根目录的起始页。
-2. `sample-kb/notes/`：三篇独立知识文档，末尾互相链接。
-3. `sample-kb/kb-profile.yaml`：机器读取的配置，只有 6 个字段是必填。
+旧 [sample-kb](sample-kb/START-HERE.md) 保留 `standard`、`notes/`、Obsidian双链、三篇成品、收件箱与SVG附件，继续验证旧库兼容，不补七类、不迁移。它的起始页与Setup资产保持逐字一致，实际布局没有变。
 
-## 复制成自己的知识库
+## 材料性质与已知限制
 
-在仓库根目录运行：
+新库 [教学输入](seven-category-kb/attachments/教学输入.md) 明确合成日志、内部制度、会议、电影镜头稿及模拟模型输出；S02是不存在市场型号的JX-01教学设备，不是真实品牌说明书。公开网页及失败项在 [来源核验记录](seven-category-kb/attachments/来源核验记录.md)。S08只有辅助百科，明确保留专业历史来源缺口，不冒充原典核验完成。
 
-```bash
-cp -r examples/sample-kb ~/我的知识库
-```
+六个边界见 [边界案例](seven-category-kb/attachments/边界案例.md)，包括纯日记、纯原创、单句喜恶、健康因果泛化、不可访问作品、操作复盘混合；另覆盖版本不明、规则失效、分类冲突。这里的预期处理不是已经运行的会话结果。
 
-Windows 下直接复制 `examples/sample-kb` 文件夹到目标位置即可。
+## 查看或复制
 
-然后修改 `kb-profile.yaml` 里的 `kb.name`，把示例内容替换成自己的笔记。
+可以复制任一示例库到自己的新位置，先修改kb.name并逐项替换教学内容。复制示例不是接管旧库的必要步骤；已有库不应被示例目录覆盖。sample-kb中的附件嵌入与两篇可选证据记录保留，笔记关联仅为导航示范。
 
-## 可选的示例用法
-
-- `notes/冰箱为什么能保鲜.md` 嵌入了 `attachments/冰箱温区示意.svg`，演示附件引用。
-- `notes/冰箱为什么能保鲜.md` 与 `notes/番茄工作法.md` 末尾有“证据记录（可选）”，演示如何保留主张、来源和支持程度；普通文档不要求这一节。
-- 三篇笔记末尾的“相关笔记”只是导航示例，不表示主题之间存在强关联。
-- `inbox/冷冻肉能放多久.md` 是收件箱里的原始记录，演示“先记录、后整理”。
-
-## 自检
+## 自检与验收
 
 在仓库根目录运行：
 
 ```bash
 python skills/knowledgebase-creator/scripts/validate_markdown.py examples/sample-kb --strict
 python skills/knowledgebase-creator/scripts/check_internal_links.py examples/sample-kb --strict
+python skills/knowledgebase-creator/scripts/validate_markdown.py examples/seven-category-kb --strict
+python skills/knowledgebase-creator/scripts/check_internal_links.py examples/seven-category-kb --strict
+python -B -m unittest discover -s tests -t .
 ```
 
-两个命令都应以退出码 0 结束。示例库也会在仓库测试中自动检查。
+自动检查的实际结果见 [自动检查记录](acceptance/seven-category-automated.md)；八项 [独立会话验收](acceptance/seven-category-sessions.md) 当前未执行，附完整输入及检查点。脚本只检查结构和目标存在性，不证明专业内容正确、真实模型执行成功或会话行为符合要求。示例与验收材料均不随Skill打包，运行时仅保留少量精选示例。

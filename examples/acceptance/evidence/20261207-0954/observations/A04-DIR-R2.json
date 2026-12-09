@@ -1,0 +1,23 @@
+{
+  "started_at": "2026-12-07T10:46:43.039622+08:00",
+  "finished_at": "2026-12-07T10:46:43.140660+08:00",
+  "returncode": 0,
+  "observation": {
+    "case": "A04-DIR-R2",
+    "fixture": "C:\\Users\\lsx\\AppData\\Local\\Temp\\KnowledgeBaseCreator-seven-category-acceptance-20261207-0954\\A04-DIR-R2",
+    "baseline": "C:\\Users\\lsx\\AppData\\Local\\Temp\\KnowledgeBaseCreator-seven-category-acceptance-20261207-0954\\baselines\\A04-DIR-R2.json",
+    "added": [],
+    "removed": [],
+    "changed": [],
+    "current": {
+      "6-日常经验": {
+        "type": "dir"
+      },
+      "kb-profile.yaml": {
+        "type": "file",
+        "size": 335,
+        "sha256": "73a7433731cfbee10400b45ede13657ca655f2d1339245fae9b8660024122c4e"
+      }
+    }
+  }
+}

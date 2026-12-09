@@ -1,3 +1,5 @@
+# 本文件保留传统 standard/notes 示例以验证兼容；首次默认方案为 domain + 显式 notes_dir: .。
+# 七类及五子类先逐项展示确认才建骨架；不迁移旧库，缺失 notes_dir 默认仍为 notes。
 # kb-profile 契约示例（schema_version: 1）
 # 必填 6 项、可选 9 项；字段定义见同目录 kb-profile.md 第 4、5 节。
 # 最小可用配置 = 只保留下面 6 个必填字段；其余字段可删除并使用默认值。
@@ -32,7 +34,7 @@ format:
 
 structure:
   # 必填：minimal | standard | domain | custom
-  # domain 要求 notes_dir 下已有领域子目录；缺失或非法时 Creator 按 custom 处理
+  # domain 按用途选择已有一/两层分类；缺失或歧义时询问，不自动建目录；非法preset按custom处理
   preset: standard
   # 可选，默认 notes；笔记直接放在知识库根目录时可用 "."
   notes_dir: notes

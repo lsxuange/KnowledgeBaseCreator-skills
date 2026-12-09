@@ -38,9 +38,9 @@ description: 在用户指定目录中创建或接管一个 Markdown 知识库：
 ## 4. 核心原则
 
 1. **先探测，再建议**：已有知识库的约定优先于默认结构。
-2. **领域中立**：目录按用户真实的知识领域组织，不预设技术主题；示例覆盖生活、法律、历史、心理、科学等场景。
+2. **三维独立**：分类按文档主要用途，专业核验按具体论述，文章组织按认知目标；首次默认展示根目录七大类及实用技能五子类，名称与边界只在 `references/structure-presets.md` 定义。已有库沿用现状。
 3. **先展示，再写入**：先展示目录树、文件清单与配置内容，用户逐项确认后才创建。
-4. **逐项确认**：不提供隐藏的“全部批准”默认路径；每一项写入都要可见。
+4. **逐项确认**：每一项写入都要先单独展示；可以同次确认已经逐项展示的全清单，不设置隐藏的默认批准。
 5. **不写配置也能工作**：用户可以拒绝写入 `kb-profile.yaml`，约定仅在本次会话使用。
 6. **最小创建**：只创建用户确认的目录与文件；不制造空目录森林。
 
@@ -48,7 +48,7 @@ description: 在用户指定目录中创建或接管一个 Markdown 知识库：
 
 1. **判定模式**：新建知识库，还是接管已有知识库。
 2. **澄清需求**：用途、主要知识领域、语言、格式偏好（Obsidian / 普通 Markdown / 其他）、链接风格、结构偏好。
-3. **探测约定**（接管时）：`.obsidian/`、Wikilink、Frontmatter 字段、目录层级、文件命名、附件位置、既有 profile。
+3. **探测约定**（接管时）：`.obsidian/`、Wikilink、Frontmatter 字段、目录层级、文件命名、附件位置、既有 profile。目录独立枚举或核验，不以文件搜索未命中或无 profile 判定没有分类；详见 `references/setup-workflow.md` §4.1。
 4. **提出方案**：目录树、命名规则、链接风格、Frontmatter 档位（none / minimal / extended）、附件目录、`kb-profile` 字段；同时说明不会做什么。
 5. **逐项确认**：展示将创建的每个目录与文件；用户确认后才执行。
 6. **创建骨架**：创建确认项与 `START-HERE.md`；经同意后写入 `kb-profile.yaml`。
@@ -74,7 +74,8 @@ format:
   link_style: wikilink      # markdown | wikilink
 
 structure:
-  preset: standard          # minimal | standard | domain | custom
+  preset: domain            # minimal | standard | domain | custom
+  notes_dir: .              # 新默认方案显式指定；字段缺失默认仍为 notes
 ```
 
 常用可选字段：
@@ -104,7 +105,7 @@ structure:
 3. `kb.name` 非空；`kb.language` 非空，使用 BCP 47 形式；其余字段值在允许范围内；
 4. 平台、链接和附件组合合法；
 5. 如果提供 `structure.notes_dir` 或 `structure.attachment_dir`，其值必须是知识库根目录内的相对路径，不含 `..`；`structure.attachment_dir` 可以是 `none`，表示不使用附件目录；
-6. `structure.preset: domain` 时，必须确认至少一个领域子目录；未确认时停止写入，要求用户在补充领域子目录、改为 `standard` 或改为 `custom` 之间重新确认。
+6. `structure.preset: domain` 时，必须确认至少一个分类子目录（可两层）；首次新库完整展示七类与五子类，并逐项确认后可建空骨架，禁止未确认空目录。未确认分类时停止写入，要求补充分类或重选预设；已有库只记录现状，不补默认分类。
 
 组合规则：
 

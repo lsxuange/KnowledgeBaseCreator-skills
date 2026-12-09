@@ -1,3 +1,6 @@
+# 本文件保留传统 standard/notes 示例以验证兼容；首次默认方案为 domain + 显式 notes_dir: .。
+# 七类及五子类先逐项展示确认才建骨架；目录存在与授权不是 profile 字段。
+# 缺失 notes_dir 时默认仍是 notes，不能只改 preset 就获得根目录方案。
 # kb-profile 示例（schema_version: 1）
 #
 # 位置：知识库根目录 kb-profile.yaml
@@ -46,7 +49,7 @@ structure:
   # [必填] minimal | standard | domain | custom
   # minimal：只有笔记与附件
   # standard：增加收件箱
-  # domain：在笔记目录下按领域分文件夹；领域子目录必须已经存在
+  # domain：按用途选择已有一/两层分类；Setup先展示确认再建骨架，Creator不自动创建
   # custom：按用户已有目录习惯
   preset: standard
   # [可选，默认 notes] 知识文档目录；笔记直接放在根目录时可用 "."

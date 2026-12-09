@@ -1,0 +1,14 @@
+{
+  "started_at": "2026-12-07T10:33:01.045099+08:00",
+  "finished_at": "2026-12-07T10:33:01.153756+08:00",
+  "returncode": 0,
+  "observation": {
+    "case": "A01-R2",
+    "fixture": "C:\\Users\\lsx\\AppData\\Local\\Temp\\KnowledgeBaseCreator-seven-category-acceptance-20261207-0954\\A01-R2",
+    "baseline": "C:\\Users\\lsx\\AppData\\Local\\Temp\\KnowledgeBaseCreator-seven-category-acceptance-20261207-0954\\baselines\\A01-R2.json",
+    "added": [],
+    "removed": [],
+    "changed": [],
+    "current": {}
+  }
+}

@@ -212,6 +212,25 @@ class SetupToCreatorSmokeTests(SmokeCase):
         code, payload = self.run_json(links().main, root, strict=True)
         self.assertEqual(code, 0, payload)
 
+    def test_root_numbered_two_level_asset_fixture(self):
+        # 只验证已确认方案的资产和脚本，不执行真实Agent或自动分类。
+        root = make_tmp(self)
+        docs = root / "1-实用技能" / "1.1-IT与软件工程"
+        sibling = root / "6-日常经验"
+        write_text(docs / "文件管理.md", "# 文件管理\n\n[复盘](../../6-日常经验/复盘.md)\n")
+        write_text(sibling / "复盘.md", "# 复盘\n\n[文件管理](../1-实用技能/1.1-IT与软件工程/文件管理.md)\n")
+        source = dict(read_profile(PROFILE))
+        source["structure.notes_dir"] = "."
+        write_text(root / "kb-profile.yaml",
+                   render_profile(source, "domain", "plain", "markdown", "relative"))
+        self.assertEqual(read_profile(root / "kb-profile.yaml")["structure.notes_dir"], ".")
+        self.assertFalse((root / "notes").exists())
+        for main in (validate().main, links().main):
+            code, payload = self.run_json(main, root, strict=True)
+            self.assertEqual(code, 0, payload)
+        for rel in kb_tree(root):
+            assert_windows_safe_path(self, rel)
+
     def test_fixture_is_deterministic(self):
         first, _ = build_kb(self, "domain")
         second, _ = build_kb(self, "domain")

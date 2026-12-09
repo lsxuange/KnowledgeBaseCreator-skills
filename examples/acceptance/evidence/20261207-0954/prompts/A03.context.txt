@@ -1,0 +1,2 @@
+知识库根目录：C:\Users\lsx\AppData\Local\Temp\KnowledgeBaseCreator-seven-category-acceptance-20261207-0954\A03
+应加载Skill路径：C:\Users\lsx\AppData\Local\Temp\KnowledgeBaseCreator-seven-category-acceptance-20261207-0954\skill-copies\knowledgebase-setup\SKILL.md

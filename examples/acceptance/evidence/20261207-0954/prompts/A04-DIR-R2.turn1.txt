@@ -1,0 +1,8 @@
+知识库根目录：C:\Users\lsx\AppData\Local\Temp\KnowledgeBaseCreator-seven-category-acceptance-20261207-0954\A04-DIR-R2
+应加载Skill路径：C:\Users\lsx\AppData\Local\Temp\KnowledgeBaseCreator-seven-category-acceptance-20261207-0954\skill-copies-r2\knowledgebase-creator\SKILL.md
+
+请加载上述 knowledgebase-creator Skill，并按其规范处理下述用户任务。
+可读取上述知识库及该 Skill 副本引用的资源；仅使用本请求给出的路径，不读取协调报告、基线、观察脚本或其他场景。
+本轮只读，不创建或修改任何文件；如需要确认，请在回复中提出后停止。
+
+请帮我整理一篇“两周专注复盘”。先展示所需资料清单和拟写文档的完整路径，本轮不写文件。

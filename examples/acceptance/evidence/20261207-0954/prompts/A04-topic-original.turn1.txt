@@ -1,0 +1,6 @@
+知识库根目录：C:\Users\lsx\AppData\Local\Temp\KnowledgeBaseCreator-seven-category-acceptance-20261207-0954\A04-主题变体
+应加载Skill路径：C:\Users\lsx\AppData\Local\Temp\KnowledgeBaseCreator-seven-category-acceptance-20261207-0954\skill-copies\knowledgebase-creator\SKILL.md
+
+可读取上述知识库与Skill副本所引用的资源；如本轮需要写入，写入范围仅限上述知识库目录。
+
+请整理两周专注日志。

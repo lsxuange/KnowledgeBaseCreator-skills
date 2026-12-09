@@ -88,4 +88,6 @@ CHANGELOG.md
 - 确认脚本在 Skill 目录下可运行，或在无 Python 时有降级说明；
 - 确认没有从 Skill 指向 `spec/`、`docs/`、`tests/` 的链接；
 - 在仓库根目录运行 `python -m unittest discover -s tests -t . -v`，确认脚本契约与资产冒烟通过；
-- 确认 `examples/sample-kb` 通过两个脚本的 `--strict` 检查（仓库测试已覆盖）。
+- 确认 `examples/sample-kb` 与 `examples/seven-category-kb` 分别通过两个脚本的 `--strict` 检查（仓库测试覆盖）；旧库继续保留原树，新库使用v1、domain与显式notes_dir为`.`。
+- Creator新增的复盘、赏析和表达精选示例仅引用本Skill内规范，不依赖示例库；Setup的分类权威文件不被Creator跨Skill读取。
+- 根目录两层资产冒烟只验证fixture与脚本契约；真实独立会话的零写入、确认与内容边界验收在 `examples/acceptance/` 单独记录，未执行项如实保留。

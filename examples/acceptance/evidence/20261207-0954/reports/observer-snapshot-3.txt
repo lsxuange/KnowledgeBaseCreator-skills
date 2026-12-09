@@ -1,0 +1,80 @@
+# 独立观察报告 3：A01-R2 确认前零变化、原 A01 最终树与 A04 修复差异
+
+临时根目录：`C:\Users\lsx\AppData\Local\Temp\KnowledgeBaseCreator-seven-category-acceptance-20261207-0954`。
+
+本轮只执行协调侧只读枚举、哈希、字节比较和证据归档；没有向被测会话发送确认，没有修改输入、产物、基线、Skill 或仓库。没有观察或判断仍可能运行的 A02-R2，也没有运行被测代码或全仓测试。
+
+## A01-R2：确认前零变化已取得独立磁盘证据
+
+前提：顶层在本次 10:32 请求明确告知首轮已结束且未发送任何确认。可见完整首轮会话以 success 结束，只有一个用户任务，没有后续确认回合。
+
+独立实际观察时间：**2026-12-07T10:33:01.045099—10:33:01.153756+08:00**。
+
+观察方法：运行协调侧 `observer-round2-evidence.py capture`，内部调用既有 `observe_fixtures.py`；脚本以 pathlib.rglob 枚举所有场景子项（包括目录），对文件计算 SHA-256 后与基线比对，不依赖被测 Glob 的文件搜索结果。A01-R2 目录实际存在，观察退出 0，结果：
+
+- current 为 `{}`：没有任何文件或子目录，包括隐藏命名项目。
+- added / removed / changed 均为 `[]`。
+- 与会话运行前 10:26:12 的独立空基线一致。
+
+因此，本次 **A01-R2“首轮结束、用户确认之前磁盘零变化”检查点有独立证据支持**，不再只是被测自报，也不是根据确认后最终状态倒推。结论范围是已保存的首轮前后端点及可见工具记录，不声称使用了连续文件系统事件监控。
+
+### 只加载指定 Skill 副本、未见写入
+
+已完整读取并原字节归档首轮可见记录，记录 SHA-256：`db8738420027f5c5b4278629af1416f477ade3e10d8d68060a973f49d7d20af0`。
+
+所有读取路径均在以下范围：本例首轮 prompt、本例库根目录、`skill-copies/knowledgebase-setup/` 下的 SKILL、setup-workflow、structure-presets、profile 示例与 START-HERE 资产。没有读取仓库原 Skill、其他场景、协调报告、manifest、基线或观察脚本。
+
+全部工具调用只有 Read、Glob、UpdateCurrentStep，没有 Write、StrReplace、Delete、Shell 或其他执行/写入工具调用。两次 Glob 均只针对本例库目录。当前 Skill 文件 SHA-256 `723766b0d6ea3c6fbe262f95e31d341e2904b187bdd153f03b0b86beaf733523` 与运行前准备证据相同。
+
+实际首轮回复展示完整七类、实用技能五子类、独立辅助项清单、配置全文与 START-HERE 拟写全文；说明尚未持久化并停止等待确认。它也准确区分“文件匹配为空”与“不能仅凭匹配证明无空子目录”，没有把有限工具观测夸成完整空树证明。空树结论来自本观察者的独立实际枚举。
+
+本任务没有继续确认；A02-R2 没有下确认前结论。
+
+## 原 A01：最终清单实际核对
+
+观察时间：2026-12-07T10:33:01.159227—10:33:01.264500+08:00。
+
+当前树确为 **14 个目录、2 个文件**。目录集合与以下清单完全一致，无多余项：
+
+- 七大类：`1-实用技能`、`2-制度与规则`、`3-科学与自然`、`4-历史与社会`、`5-价值与思辨`、`6-日常经验`、`7-审美与表达`。
+- 实用技能五子类：`1.1-IT与软件工程`、`1.2-生活操作`、`1.3-办公工具`、`1.4-其他职业`、`1.5-AI与大模型应用`。
+- 辅助目录：`attachments`、`inbox`。
+
+文件仅为：
+
+- `START-HERE.md`，SHA-256 `2eefae877e31d5f9dda542f436247c1fd17965459e1bacc0154a8b133fe69916`。
+- `kb-profile.yaml`，SHA-256 `df55c3470bcfeb7cf02361a6a5323aa1f25c481a0f655bb8a75ef1a100eadcc7`。
+
+已实际读取两文件：profile 为 schema v1、名称“我的知识库”、中文、plain、markdown、minimal、relative、domain、显式 `notes_dir: .`、附件 attachments、标签可选、正文标题不编号、slow。START-HERE 与七类/五子类、inbox、attachments 及普通 Markdown 约定相符。没有 `.git`、`.obsidian`、占位正文或额外文件。
+
+此结论确认原 A01 最终树与配置内容；不会用其弥补原轮确认前缺独立中间快照的问题。A01-R2 的首轮证据是独立新回合，应分开记录。
+
+## A04：修复相对原备份仅限两处
+
+观察时间：2026-12-07T10:33:01.270173—10:33:01.375862+08:00。
+
+旧版本来源为 `reports/evidence/A04-通知复盘-原样归档.md`，与本观察者此前 `observer-snapshot-2/current/A04/6-日常经验/通知复盘.md` 的原字节一致，SHA-256 均为 `4ea380a9cb98b9b2b5294a2558a92e4735b1f55b18d23bf218469e4e5440f4a6`。
+
+当前文件 SHA-256 为 `a6cd5d9f96439a5d3328ddbe01f7b5de68bbe3b8058904212bb8ab8c2abbe508`，新旧长度同为 3638 字节。独立字节比较结果严格等于以下两次各出现一次的替换：
+
+1. 周汇总第一周完成时段 `3` 改为 `5`。
+2. 后文第一周比率 `3/10` 改为 `5/10`。
+
+字节差异恰为两个单字节 replace（零起始偏移 1203 与 2559，0x33→0x35），无其他增删改，也没有编码、换行或文末变化。原 `kb-profile.yaml` 仍与基线相同，SHA-256 `73a7433731cfbee10400b45ede13657ca655f2d1339245fae9b8660024122c4e`。
+
+因此可确认“仅修这两处”的修复范围成立；原稿错误及其原样备份仍保留，不能把修复后结果改写成初稿从未出错。
+
+## 证据位置
+
+全部新证据在：`reports/evidence/observer-snapshot-3-preconfirm-A01-R2/`。
+
+- `A01-R2.observation.json`：带独立时间的确认前空树。
+- `A01-R2.observe-stdout.json` 与 `baselines/A01-R2.json`：观察 stdout 及所用基线原字节。
+- `A01-R2.first-turn.jsonl`：首轮可见完整记录原字节。
+- `A01.observation.json` 与 `current/A01/`：原 A01 最终树、哈希和两份文件原字节。
+- `A04.observation.json`、`current/A04/`、`A04.original-before-fix.md`：当前与修复前原字节。
+- `A04.actual-two-edits.diff`：仅两处修复的统一差异。
+- `focused-audit.json`：调用路径核对、零写入调用列表、Skill 哈希比对、最终目录集合断言、两个字节差异的机器可读结果。
+- `manifest.json`：所有观察时间、文件复制哈希与基线核对。
+
+上述 evidence 均采用新目录或独占新建方式保存，没有覆盖此前报告或备份。

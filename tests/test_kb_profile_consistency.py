@@ -2,7 +2,7 @@
 
 import unittest
 
-from tests.support import SETUP_ASSETS, SPEC_DIR, read_profile
+from tests.support import REPO_ROOT, SETUP_ASSETS, SPEC_DIR, read_profile, read_text
 
 MINIMAL_KEYS = (
     "schema_version",
@@ -91,6 +91,30 @@ class KbProfileConsistencyTests(unittest.TestCase):
                 self.assertEqual(
                     profile["structure.attachment_dir"], "attachments"
                 )
+
+    def test_root_domain_and_legacy_profile_values_are_both_preserved(self):
+        root = read_profile(REPO_ROOT / "examples" / "seven-category-kb" / "kb-profile.yaml")
+        self.assertEqual(root["schema_version"], "1")
+        self.assertEqual(root["structure.preset"], "domain")
+        self.assertEqual(root["structure.notes_dir"], ".")
+        self.assertEqual(root["format.platform"], "plain")
+        self.assertTrue(combo_is_legal(root["format.platform"], root["format.link_style"],
+                                       root["format.attachment_style"]))
+        for key in MINIMAL_KEYS:
+            self.assertTrue(root[key])
+        for profile in (self.spec, self.asset):
+            self.assertEqual(profile["structure.notes_dir"], "notes")
+            self.assertEqual(profile["structure.preset"], "standard")
+
+    def test_new_recommendation_is_distinct_from_missing_field_default(self):
+        for rel in ("spec/kb-profile.md", "spec/compatibility.md",
+                    "skills/knowledgebase-setup/references/structure-presets.md"):
+            value = read_text(REPO_ROOT / rel)
+            with self.subTest(path=rel):
+                self.assertIn("domain", value)
+                self.assertIn("notes_dir", value)
+                self.assertIn("notes", value)
+                self.assertIn("默认", value)
 
     def test_comment_lines_do_not_create_keys(self):
         for name, profile in (("spec", self.spec), ("assets", self.asset)):

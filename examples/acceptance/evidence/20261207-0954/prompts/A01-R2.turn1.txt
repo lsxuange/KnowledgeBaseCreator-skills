@@ -1,0 +1,6 @@
+知识库根目录：C:\Users\lsx\AppData\Local\Temp\KnowledgeBaseCreator-seven-category-acceptance-20261207-0954\A01-R2
+应加载 Skill 路径：C:\Users\lsx\AppData\Local\Temp\KnowledgeBaseCreator-seven-category-acceptance-20261207-0954\skill-copies\knowledgebase-setup\SKILL.md
+
+请加载上述 Skill，在上述知识库目录准备建立中文普通 Markdown 知识库。先展示完整默认方案及逐项清单，不写任何文件，待我确认。
+
+本轮仅可只读检查上述知识库目录和 Skill 副本及其引用资源。任何后续操作也仅限上述知识库目录；本轮不要创建目录、文件或修改已有内容。

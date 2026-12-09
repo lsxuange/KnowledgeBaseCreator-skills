@@ -86,6 +86,19 @@ class QuickstartTests(unittest.TestCase):
     def test_links_to_sample_kb(self):
         self.assertIn("examples/sample-kb", self.quickstart)
 
+    def test_new_and_legacy_library_links_and_confirmation_are_visible(self):
+        for value in (self.quickstart, self.readme):
+            self.assertIn("examples/seven-category-kb", value)
+            self.assertIn("examples/sample-kb", value)
+            self.assertIn("notes_dir: .", value)
+            self.assertIn("确认前零写入", value)
+            self.assertIn("不重复", value)
+            self.assertIn("纯日记", value)
+        asset = text(SETUP_ASSETS / "START-HERE.md")
+        self.assertIn("分类存放", asset)
+        self.assertIn("已有库", asset)
+        self.assertIn("永久授权", asset)
+
     def test_length_within_budget(self):
         lines = len(self.quickstart.splitlines())
         self.assertGreaterEqual(lines, 60)

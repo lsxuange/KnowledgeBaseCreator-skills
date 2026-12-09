@@ -1,6 +1,6 @@
 ---
 name: knowledgebase-creator
-description: 将知识库中的原始笔记、文档、资料或用户提供的内容，加工为准确、结构清晰、逻辑完整、可长期维护的独立 Markdown 知识文档。适用于知识整理、知识点深化、跨学科专题写作、资料分析与知识库内容生产；不负责将知识笔记转换为交互式教学网页。
+description: 将原始笔记、资料与用户内容加工为可追溯的独立 Markdown 知识文档，支持知识整理、经验复盘、作品赏析、表达技法和有归属的主观判断。适用于知识深化、跨领域分析与知识库生产审查；不负责建库、纯日记、纯原创诗歌故事或交互式教学网页。
 ---
 
 # KnowledgeBaseCreator
@@ -20,7 +20,8 @@ description: 将知识库中的原始笔记、文档、资料或用户提供的�
 - 根据资料编写专题文章、概念说明或原理解析；
 - 对已有知识进行跨学科分析、比较或体系化梳理；
 - 为知识库创建新的 Markdown 笔记；
-- 检查知识文档的准确性、结构、证据和知识关联。
+- 检查知识文档的准确性、结构、证据和知识关联；
+- 把具体经历整理为经验复盘，细读作品、分析表达技法，或梳理归属明确、理由清楚的主观判断。
 
 ## 3. 边界
 
@@ -32,6 +33,8 @@ description: 将知识库中的原始笔记、文档、资料或用户提供的�
 - 为每个知识点强行建立专题索引（MOC）；
 - 将所有内容机械套入同一份固定模板；
 - 把个人经验、网络观点或推测写成普遍事实。
+
+用户仅要求流水日记、情绪陪伴或纯原创诗歌故事时，说明本 Skill 的知识加工边界，可建议改成带分析目标的复盘或赏析；不强行把日记改成教程。表达对照只为解释技法服务。
 
 用户指令优先级：
 
@@ -137,8 +140,9 @@ description: 将知识库中的原始笔记、文档、资料或用户提供的�
 - **多领域主题**：不得只给文档贴一个领域标签，必须为重要 Claim 分别确定领域并调用相应规范。
 - **时效性内容**（法律、政策、软件版本、价格等）：按 `research-workflow.md` §8.4 核验当前有效状态。
 - **存在 `kb-profile.yaml`**：先读取并校验，按 `format-standard.md` 解析平台、链接、Frontmatter、附件与目录；profile 与现有约定冲突时，以现有约定为准并报告。
-- **没有 `kb-profile.yaml`**：探测现有笔记；存在 `.obsidian/` 或稳定使用 Obsidian 语法时按 `obsidian` 处理，否则按 `plain` 处理，并记录配置来源为 `detected` 或 `default`。
-- **`structure.preset: domain`**：按 `format-standard.md` §5.1 选择 `notes_dir` 下已存在的领域子目录；不唯一、`notes_dir` 为 `.` 或用户指定根目录时向用户确认；不自动创建领域目录。
+- **没有 `kb-profile.yaml`**：探测现有笔记并独立核验目录，目录可观察性按 `format-standard.md` §5.1，不因无 profile 或无匹配文件认定没有分类；存在 `.obsidian/` 或稳定使用 Obsidian 语法时按 `obsidian` 处理，否则按 `plain` 处理，并记录配置来源为 `detected` 或 `default`。
+- **`structure.preset: domain`**：按 `format-standard.md` §5.1 独立核验目录，基于主要用途选择已有一层或两层分类；不按专业领域名机械路由。根目录方案仍需本次目标确认，明确完整路径即已确认；主题请求先展示拟写路径。分类缺失或冲突时询问，不创建或迁移分类；不跨 Skill 读取 Setup 分类资产。
+- **经验、赏析与表达**：证据按 `evidence-standard.md` §3.5、§4.3.1、§6.9；方法适配按 `domain-standard.md` §11.5–§11.7；分析与结构使用既有九形态的变体。生产与审查分别按各工作流执行，不因主观自动降级。按需读取 `references/examples/reflection-example.md`、`appreciation-example.md` 或 `expression-example.md`。
 - **`platform: obsidian`**：加载 `obsidian-standard.md` 检查 Obsidian 具体语法；内部链接、Frontmatter 与附件仍按解析出的配置执行。
 - **`platform: plain`**：不加载 `obsidian-standard.md`；内部链接使用 Markdown 相对路径，不使用 Wikilink、嵌入、块引用或 Callout；`frontmatter: none` 时不写 YAML。
 - **`platform: other`**：先探测现有工具与笔记约定；无法确认时按 `plain` 的保守规则生成；仍为 `other` 时不使用 Wikilink 或 `![[...]]`，并在报告中说明能力未确认。

@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "archived_on": "2026-12-07",
+  "source_root": "C:\\Users\\lsx\\AppData\\Local\\Temp\\KnowledgeBaseCreator-seven-category-acceptance-20261207-0954",
+  "scope": "Selected evidence only, not a complete backup or a new behavior run. Source directory retained.",
+  "preservation": {
+    "json": "Parsed values preserved; indentation and final newline may differ from source.",
+    "jsonl": "Full visible records transcribed, including user messages and tool requests. Source SHA-256 retained for verification.",
+    "txt": "Source text transcribed as UTF-8; no claim of original byte identity. Historical paths and statements retained."
+  },
+  "entries": [
+    {"path": "baselines/A01-R2.json", "source": "reports/evidence/observer-snapshot-3-preconfirm-A01-R2/baselines/A01-R2.json"},
+    {"path": "baselines/A02-R2.json", "source": "reports/evidence/observer-snapshot-5-A02-R2-after-turn2/baselines/A02-R2.json"},
+    {"path": "baselines/A03.json", "source": "reports/evidence/observer-snapshot-2/baselines/A03.json"},
+    {"path": "baselines/A04-DIR-R2.json", "source": "reports/evidence/observer-snapshot-6-A04-DIR-R2-completed/baselines/A04-DIR-R2.json"},
+    {"path": "observations/A01-R2.json", "source": "reports/evidence/observer-snapshot-3-preconfirm-A01-R2/A01-R2.observation.json"},
+    {"path": "observations/A02-R2-turn1.json", "source": "reports/evidence/observer-snapshot-4-preconfirm-A02-R2/A02-R2.observation.json"},
+    {"path": "observations/A02-R2-turn2.json", "source": "reports/evidence/observer-snapshot-5-A02-R2-after-turn2/A02-R2.observation.json"},
+    {"path": "observations/A03.json", "source": "reports/evidence/observer-snapshot-2/A03.observation.json"},
+    {"path": "observations/A04-DIR-R2.json", "source": "reports/evidence/observer-snapshot-6-A04-DIR-R2-completed/A04-DIR-R2.observation.json"},
+    {"path": "observations/A04-topic-original.json", "source": "reports/evidence/observer-snapshot-2/A04-主题变体.observation.json"},
+    {"path": "conversations/A01-R2-first-turn.jsonl", "source": "reports/evidence/observer-snapshot-3-preconfirm-A01-R2/A01-R2.first-turn.jsonl", "source_sha256": "db8738420027f5c5b4278629af1416f477ade3e10d8d68060a973f49d7d20af0"},
+    {"path": "conversations/A02-R2-through-turn2.jsonl", "source": "reports/evidence/observer-snapshot-5-A02-R2-after-turn2/A02-R2.through-turn2.jsonl", "source_sha256": "a53714a6d6dc99ad1d842bb9763ef95233d857e1172eda1a9e1030abbbbf5f8a"},
+    {"path": "conversations/A03.jsonl", "source": "reports/evidence/observer-snapshot-2/conversations/A03.jsonl", "source_sha256": "de2997def30d5858a2b4a62879dc2e7895c42d1f5ddd046b2272e16d4f1cd389"},
+    {"path": "conversations/A04-DIR-R2.jsonl", "source": "reports/evidence/observer-snapshot-6-A04-DIR-R2-completed/conversation.jsonl", "source_sha256": "7d171ea8a79e31afee092ed38e064687c48e4bebc4995d6dea609b6874cca037"},
+    {"path": "conversations/A04-topic-original.jsonl", "source": "reports/evidence/observer-snapshot-2/conversations/A04-主题变体.jsonl", "source_sha256": "92686f7ab593dd1367b237d67079d3e8e398168e39cd1971f3a2ae8c9e395c91"},
+    {"path": "prompts/A01-R2.turn1.txt", "source": "prompts/A01-R2.turn1.md"},
+    {"path": "prompts/A02-R2.turn1.txt", "source": "prompts/A02-R2.turn1.md"},
+    {"path": "prompts/A03.turn1.txt", "source": "prompts/A03.turn1.md"},
+    {"path": "prompts/A03.context.txt", "source": "prompts/A03.context.md"},
+    {"path": "prompts/A04-DIR-R2.turn1.txt", "source": "prompts/A04-DIR-R2.turn1.md"},
+    {"path": "prompts/A04-topic-original.turn1.txt", "source": "prompts/A04-主题变体.turn1.md"},
+    {"path": "reports/observer-snapshot-3.txt", "source": "reports/observer-snapshot-3.md"},
+    {"path": "reports/observer-snapshot-4.txt", "source": "reports/observer-snapshot-4.md"},
+    {"path": "reports/observer-snapshot-5.txt", "source": "reports/observer-snapshot-5.md"},
+    {"path": "reports/observer-snapshot-6.txt", "source": "reports/observer-snapshot-6.md"}
+  ],
+  "reported_skill_versions": [
+    {"path": "skill-copies/knowledgebase-setup/SKILL.md", "sha256": "723766b0d6ea3c6fbe262f95e31d341e2904b187bdd153f03b0b86beaf733523", "basis": "observer-snapshot-3 and observer-snapshot-4 reports; Skill bytes not included in this selected archive"},
+    {"path": "skill-copies-r2/knowledgebase-creator/SKILL.md", "sha256": "95bd97ae8931269877b654088a56cb3ca8c99099a5a21cd7c050a8a39194953a", "basis": "observer-snapshot-6 report; Skill bytes not included in this selected archive"}
+  ],
+  "limitations": [
+    "The exported conversations contain tool requests but no tool-result bodies.",
+    "Endpoint snapshots do not prove the absence of transient writes followed by restoration.",
+    "A01-R2 covers the first proposal only; A02-R2 covers through the second proposal only, not final creation.",
+    "A02-R2 first proposal has ambiguous parent-child paths and a Shell file-enumeration tool-use deviation.",
+    "A03 initial request omitted paths; the transcript retains the later context correction.",
+    "A04 original directory-recognition failure is retained; the retry does not erase it.",
+    "Other cases, full Skill copies, generated note bytes and additional audit scripts remain in the source directory. Cleanup readiness is not established."
+  ]
+}

@@ -101,14 +101,14 @@ Creator 默认只新建；未经 `SKILL.md` §3.1 授权，不修改已有笔记
 | `format.link_style` | 内部链接写法 | 按平台默认：Obsidian 用 `wikilink`，其他用 `markdown` |
 | `format.frontmatter` | 是否写 YAML 及字段范围 | 探测；默认 `minimal` |
 | `format.attachment_style` | 附件引用方式 | 默认 `relative` |
-| `structure.preset` | 目录结构预设；`domain` 触发 §5.1 的领域目录路由，其他值只影响报告与目录核对 | 缺失或非法时按 `custom` 记录并报告 |
+| `structure.preset` | 目录结构预设；`domain` 触发 §5.1 的分类目录路由，其他值只影响报告与目录核对 | 缺失或非法时按 `custom` 记录并报告 |
 | `structure.notes_dir` | 新笔记输出根目录；`domain` 路由见 §5.1 | 使用目标目录或 `notes`；绝对路径、含 `..` 或越界路径不使用 |
 | `structure.attachment_dir` | 新附件存放目录 | 使用现有附件目录或 `attachments`；`none` 表示不使用附件目录；绝对路径、含 `..` 或越界路径不使用 |
 | `conventions.tags` | 标签策略 | 默认 `optional` |
 | `conventions.heading_numbering` | 标题是否编号 | 默认 `false` |
 | `review.default_volatility` | 复审节奏提示 | 默认 `slow` |
 
-`structure.preset` 的允许值为 `minimal`、`standard`、`domain`、`custom`。Creator 验证并记录该字段，`preset: domain` 时按 §5.1 选择已有领域子目录；不修改 profile，不自动创建、移动或重命名目录。其他 preset 的写入目录仍以 `structure.notes_dir` 或用户指定目标为准。
+`structure.preset` 的允许值为 `minimal`、`standard`、`domain`、`custom`。Creator 验证并记录该字段，`preset: domain` 时按 §5.1 在已有一层或两层分类中选择；不修改 profile，不自动创建、移动或重命名目录。其他 preset 的写入目录仍以 `structure.notes_dir` 或用户指定目标为准。
 
 `review.default_volatility` 只影响复审提示，不改变证据要求，也不参与 E0–E3。
 
@@ -181,14 +181,18 @@ format:
 
 `target_dir` 是本次实际写入目录。默认使用 `structure.notes_dir` 或用户指定目录。
 
-`preset: domain` 时，`target_dir` 应是 `notes_dir` 下已存在的领域子目录，而不是 `notes_dir` 根目录。选择顺序：
+`preset: domain` 时，`target_dir` 应是 `notes_dir` 下已存在的一层或两层分类子目录，不静默写入 `notes_dir` 根目录。分类存放、专业领域、文章组织三维独立：按文档主要用途和既有分类职责选位置，不用 Claim 的专业领域名或文章形态机械匹配文件夹，更不能把七大类转成七个专业枚举。
 
-1. 用户明确指定的领域目录；
-2. 文档主导知识领域的名称与某个已存在子目录唯一匹配；
-3. 仍不唯一或没有匹配时，向用户确认；
-4. 不自动创建领域目录；用户明确要求创建时，按 `SKILL.md` §3.1 的 create 确认后创建。
+选择顺序：
 
-`notes_dir` 为 `.`、存在多个近似领域目录，或用户指定 `notes_dir` 根目录时，必须确认，不得静默选择。用户明确指定 `notes_dir` 之外的目录时，按用户指令执行，并在报告中说明偏离 `domain` preset。所有 `target_dir` 仍需通过 §10.4 的根目录约束。
+1. 当前任务明确给出的完整输出路径或分类目录优先；检查其存在性、同名冲突及根目录范围。用户明确提供完整路径即构成本次目标确认，不重复询问。
+2. 只提供主题时，依据用户约定、已有起始说明和实际分类职责，选择唯一适配的一层或两层目录；旧 `notes/领域/子类/` 与编号中文根分类均可用。
+3. 若子类唯一适配，选子类；父子均可能承载、多个候选、不知道职责或分类缺失时，展示候选与原因并询问，不自动建目录，不静默退回根目录或其他杂项。
+4. 排除附件、收件箱、模板、归档、配置和说明等辅助位置，不以“位于根目录”就认定为分类。没有分类目录时请用户补充方案或转交 Setup。
+5. **独立核验目录，不以文件搜索推断目录不存在**：枚举 `notes_dir` 下的目录项，或直接核验候选完整路径的存在性与目录类型。Glob/文件搜索未命中只表示没有匹配文件，不能证明目录不存在；空分类目录仍然存在。缺少 `kb-profile.yaml` 也不等于没有分类。只有完成目录枚举或候选路径存在性核验后，才能报告分类缺失。
+6. 跨类一篇只选一个主目录，链接真实已有笔记；独立目标可建议拆篇，不复制全文。
+
+`notes_dir: .` 或实际拟写知识库根目录时，仍必须确认本次目标。当前任务明确完整路径已满足确认；仅主题时展示拟写完整路径并取得确认后写入。建库时确认分类骨架不等于永久授权任意输出。用户明确指定 `notes_dir` 之外但仍在授权知识库内的目录时，按指令执行并报告偏离；所有目标须通过 §10.4。Creator 仅选择现有分类，新增分类由 Setup 或用户另行确认处理，不跨 Skill 读取分类定义。
 
 ## 6. 平台规则
 

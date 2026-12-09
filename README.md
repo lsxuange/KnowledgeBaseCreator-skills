@@ -4,7 +4,7 @@
 
 它不要求用户是程序员，也不要求先安装 Obsidian。生活常识、法律规则、历史阅读、心理学学习、科学科普、商业观察，都可以用同一套流程整理。
 
-> 第一次使用？直接看 [QUICKSTART.md](QUICKSTART.md)，三步跑通。想先看成品，打开 [examples/sample-kb/](examples/sample-kb/)。
+> 第一次使用？直接看 [QUICKSTART.md](QUICKSTART.md)，三步跑通。新默认成品见 [根目录七类示例库](examples/seven-category-kb/START-HERE.md)；旧 `notes/` 布局见 [兼容示例库](examples/sample-kb/)。
 
 ## 适合谁
 
@@ -57,7 +57,15 @@
 使用中文和 Obsidian。先给我目录方案和配置，不要直接写文件。
 ```
 
-Agent 会先探测、提问、展示目录树与配置，然后逐项确认。只有你确认的项目才会被创建。
+Agent 会先探测、提问，首次新建完整展示根目录七大类及实用技能五子类，再逐项确认分类和辅助项。你可以增删改或选其他方案，也可同次确认已经逐项展示的全清单；确认前零写入。已有库沿用现状，不补分类、不自动迁移。
+
+### 默认七大类与三维独立
+
+根目录分类是 `1-实用技能`、`2-制度与规则`、`3-科学与自然`、`4-历史与社会`、`5-价值与思辨`、`6-日常经验`、`7-审美与表达`。实用技能下设 `1.1-IT与软件工程`、`1.2-生活操作`、`1.3-办公工具`、`1.4-其他职业`、`1.5-AI与大模型应用`。其他职业仅承接有明确职业与任务的实践，不作杂项兜底。完整边界的唯一权威是 [结构预设](skills/knowledgebase-setup/references/structure-presets.md)。
+
+分类按文档主要用途选择；每条Claim（待核验的具体论述）的专业要求、文章组织方式分别判断。支持经验复盘、作品赏析与有限表达对照，纯日记和纯原创诗歌故事不在Creator职责内。个人经验不自动降级，E0–E3证据支持等级不评价美丑或价值立场正确性。
+
+新根目录方案显式写 `preset: domain` 与 `notes_dir: .`。附件、收件箱、起始页和profile分别确认，不作为第八类。四种preset、六项最小字段与schema_version 1保持，缺失notes_dir的默认值仍为notes；传统YAML示例保留standard/notes以验证兼容。
 
 ### 3. 写第一篇
 
@@ -132,7 +140,8 @@ Setup 只建立结构和约定；Creator 才生产知识内容。两者分开，
 输出目录：
 
 - `target_dir` 是本次实际输出目录，默认取 `structure.notes_dir` 或用户指定目录。
-- `structure.preset: domain` 时，只在 `notes_dir` 下已存在的领域子目录中选择；不自动创建、移动或重命名目录，存在多个近似目录时向用户确认。
+- `structure.preset: domain` 时，按文档主要用途选择已存在的一层或两层分类，不按Claim专业领域名机械匹配；分类缺失、父子歧义或候选不唯一时询问，不自动创建、迁移或退回根目录。附件与收件箱不是分类。
+- 根目录方案当次仍需目标确认；本次明确完整路径已确认，不重复询问；只有主题时先展示拟写完整路径取得确认。建库骨架获批不等于永久授权所有输出。
 - `structure.preset` 缺失或非法时按 `custom` 处理，不阻塞写作。
 
 质量审查开始时冻结第二阶段解析出的格式记录，后续检查不再重新探测平台或改写格式结论。字段与组合的完整定义见 [spec/kb-profile.md](spec/kb-profile.md)，运行时细节见 [format-standard.md](skills/knowledgebase-creator/references/standards/format-standard.md)。
@@ -200,13 +209,13 @@ KnowledgeBaseCreator/
 | [references/architecture/knowledge-analysis-model.md](skills/knowledgebase-creator/references/architecture/knowledge-analysis-model.md) | 主题、核心问题、知识模块、关系与边界 |
 | [references/architecture/document-structure.md](skills/knowledgebase-creator/references/architecture/document-structure.md) | 九类知识形态与章节结构设计 |
 | [references/standards/evidence-standard.md](skills/knowledgebase-creator/references/standards/evidence-standard.md) | Input Role、Source Type、Claim 类型、E0–E3、领域归属与证据记录 |
-| [references/standards/domain-standard.md](skills/knowledgebase-creator/references/standards/domain-standard.md) | 领域专业判断要求（当前含技术、法律、历史、科学、哲学、日常生活） |
+| [references/standards/domain-standard.md](skills/knowledgebase-creator/references/standards/domain-standard.md) | 基础领域专业要求及社会分析、职业实践、设备安全、艺术表达和复盘的方法补足，不与目录等同 |
 | [references/standards/format-standard.md](skills/knowledgebase-creator/references/standards/format-standard.md) | 格式配置唯一权威：读取 `kb-profile.yaml`、平台判定、Frontmatter/链接/附件策略与命名安全 |
 | [references/standards/obsidian-standard.md](skills/knowledgebase-creator/references/standards/obsidian-standard.md) | Obsidian 叠加层：仅在 `platform: obsidian` 时细化 Wikilink、YAML 平台行为、嵌入、Obsidian 标签语法与正文格式 |
 | [references/workflows/research-workflow.md](skills/knowledgebase-creator/references/workflows/research-workflow.md) | 检索、核验、Claim-Evidence 关系与初步 E 评估 |
 | [references/workflows/content-production-workflow.md](skills/knowledgebase-creator/references/workflows/content-production-workflow.md) | 把研究结果写成文档 |
 | [references/workflows/quality-review-workflow.md](skills/knowledgebase-creator/references/workflows/quality-review-workflow.md) | 八维审查、严重度判定、最终 E 等级与 PASS/CONDITIONAL/FAIL |
-| [references/examples/](skills/knowledgebase-creator/references/examples/) | 概念、机制、比较、实践与技术五类示例；技术示例示范版本、来源、案例类型与代码验证状态 |
+| [references/examples/](skills/knowledgebase-creator/references/examples/) | 概念、机制、比较、实践、技术及复盘/赏析/表达精选示例；不重复打包整个示例库 |
 | [assets/templates/](skills/knowledgebase-creator/assets/templates/) | 四类文档骨架 |
 | [scripts/validate_markdown.py](skills/knowledgebase-creator/scripts/validate_markdown.py) | Markdown 结构机械检查，含空章节、代码块缺语言与模板注释残留（可选，需 Python 3.7+，Python 标准库） |
 | [scripts/check_internal_links.py](skills/knowledgebase-creator/scripts/check_internal_links.py) | Wikilink、相对路径链接与 Markdown 图片引用检查（可选，需 Python 3.7+，Python 标准库） |
@@ -221,7 +230,9 @@ KnowledgeBaseCreator/
 | [spec/kb-profile.example.yaml](spec/kb-profile.example.yaml) | 契约级完整示例 |
 | [QUICKSTART.md](QUICKSTART.md) | 三步上手：安装、建库、写第一篇，含最小可用配置 |
 | [examples/README.md](examples/README.md) | 示例知识库说明：如何查看、复制与自检 |
-| [examples/sample-kb/](examples/sample-kb/) | 成品示例知识库（Obsidian 双链，`standard` 预设） |
+| [examples/sample-kb/](examples/sample-kb/) | 旧布局成品示例（Obsidian双链、standard/notes），继续验证兼容 |
+| [examples/seven-category-kb/](examples/seven-category-kb/START-HERE.md) | 根目录七类新默认，12场景、六边界、合成输入与来源记录 |
+| [examples/acceptance/](examples/acceptance/) | 自动检查结果与八项独立会话材料分开记录 |
 | [LICENSE](LICENSE) | MIT 许可证 |
 | [CHANGELOG.md](CHANGELOG.md) | 版本变更记录 |
 | [tests/](tests/) | 单元测试与端到端冒烟（仓库级，不随 Skill 安装） |
@@ -246,16 +257,18 @@ KnowledgeBaseCreator/
 
 ### 维护示例知识库
 
-示例库位于 `examples/sample-kb/`，不随 Skill 安装，也不得被 Skill 反向引用。
+示例库位于 `examples/sample-kb/`（旧布局）与 `examples/seven-category-kb/`（新默认），均不随 Skill 安装，也不得被 Skill 反向引用。新库含12场景与六边界，材料性质和核验限制见各篇与附件；独立会话未执行项见 [验收材料](examples/acceptance/seven-category-sessions.md)。
 
-- `START-HERE.md` 必须与 `skills/knowledgebase-setup/assets/START-HERE.md` 逐字一致；
-- `kb-profile.yaml` 的共享字段值必须与两份示例配置一致；
+- 仅对旧示例 `examples/sample-kb/`：`START-HERE.md` 必须与 `skills/knowledgebase-setup/assets/START-HERE.md` 逐字一致，`kb-profile.yaml` 的共享字段值必须与两份示例配置一致；
+- 新示例 `examples/seven-category-kb/` 保留自身的 `START-HERE.md` 场景索引及配置：`schema_version: 1`、`format.platform: plain`、`format.link_style: markdown`、`structure.preset: domain`、`structure.notes_dir: .`；不套用旧示例的一致性约束；
 - 修改 README 的建库或写作 prompt 时，同步修改 `QUICKSTART.md`；
 - 提交前运行：
 
 ```bash
 python skills/knowledgebase-creator/scripts/validate_markdown.py examples/sample-kb --strict
 python skills/knowledgebase-creator/scripts/check_internal_links.py examples/sample-kb --strict
+python skills/knowledgebase-creator/scripts/validate_markdown.py examples/seven-category-kb --strict
+python skills/knowledgebase-creator/scripts/check_internal_links.py examples/seven-category-kb --strict
 python -m unittest discover -s tests -t . -v
 ```
 
@@ -266,7 +279,7 @@ python -m unittest discover -s tests -t . -v
 3. 在 `references/examples/` 增加至少一个面向其他领域的写作示例；
 4. 不要只在 README 中声称支持某领域，却没有任何规则或示例。
 
-当前已有技术、法律、历史、科学、哲学、日常生活六个领域章节。心理学、医学、商业等领域的专门规则会在后续版本补充；在专门规则出现前，通用流程仍可使用，但不应假装已有领域级专业规范。
+当前已有技术、法律、历史、科学、哲学、日常生活六个基础领域章节，并按论述需要补足社会分析、职业实践、组织制度、设备安全、艺术文学与表达及经验复盘的方法要求；它们不是七类目录的专业枚举，也不承诺覆盖全职业。心理学、医学、商业等领域的独立专门规范仍未建立，使用通用流程时需按实际问题补资料，不应假装已有完整专业标准。
 
 ### 增加文档模板
 
@@ -376,10 +389,10 @@ python -m unittest discover -s tests -t . -v
 | --- | --- |
 | Setup 建库、接管、结构预设、起始页 | 可用 |
 | `kb-profile.yaml` 写入与示例 | 可用 |
-| 新手引导（`QUICKSTART.md` + 示例知识库） | 可用；`examples/sample-kb` 通过两个脚本的 strict 检查 |
+| 新手引导（`QUICKSTART.md` + 示例知识库） | 旧notes布局与根目录七类并存；两库均纳入strict结构与链接回归 |
 | Creator 知识生产、证据记录、质量审查 | 可用 |
 | Creator 读取 `kb-profile.yaml` | 可用；校验最小字段、按维度应用优先级、无效组合回退；无 profile 时探测现有约定 |
-| `domain` 目录路由与 `target_dir` | 可用；仅在已存在的领域子目录中选择，不自动创建，无法唯一匹配时确认 |
+| `domain` 目录路由与 `target_dir` | 可用；按用途选已有一/两层分类，缺失或歧义时确认；当次完整路径不重复询问，主题请求仍先确认路径 |
 | 纯 Markdown 交付（`platform: plain`） | 可用；不使用 Wikilink 或 Obsidian 专属语法 |
 | 跨领域示例 | 可用；示例覆盖心理、生活、法律、历史、技术主题 |
 | Claude Code 安装与触发 | 已实测（2026-12-05，Windows，v2.1.337，Opus 5.5） |
@@ -391,6 +404,7 @@ python -m unittest discover -s tests -t . -v
 已知限制：
 
 - 手工验收记录（2026-12-05）：Windows；Claude Code v2.1.337（Opus 5.5）；空工作区拉取 Skill、创建知识库并完成两篇知识文档；基础流程可用。该记录不附运行日志。仓库内已有不依赖 LLM 的自动冒烟测试，但它只验证资产与脚本契约，不替代真实 Agent 会话验收。
+- 本轮七类重构自动回归为145项通过；两个Skill、两种布局示例库及全仓均通过strict结构与链接检查。独立会话验收已归档 A01–A04 的部分检查点，A05–A08、完整过程及原生安装、自动发现与自动触发仍未执行；不能用资产测试替代。输入、阻碍与逐项状态见 [会话验收材料](examples/acceptance/seven-category-sessions.md)。S08历史例的专业来源缺口、教学设备与作品的假设属性见 [来源核验记录](examples/seven-category-kb/attachments/来源核验记录.md)。
 - 插件清单尚未建立；心理学等专门领域规范尚未单独成章。自动测试不验证 Creator 的推理、证据判断与写作质量。
 
 ## 常见问题

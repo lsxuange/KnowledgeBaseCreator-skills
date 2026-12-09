@@ -78,12 +78,14 @@ Creator 对缺失字段使用默认值，不因字段缺失而失败。
 |---|---|
 | `minimal` | 只有知识文档与附件 |
 | `standard` | 在 `minimal` 基础上增加收件箱等使用约定 |
-| `domain` | 知识文档按领域子目录组织；子目录必须已经存在 |
+| `domain` | 知识文档按用途分类组织，支持一层或两层已有分类；Creator不自动创建目录 |
 | `custom` | 按用户现有目录习惯，不套用固定结构 |
 
-`preset: domain` 时，Creator 只在 `notes_dir` 下已存在的领域子目录中选择输出目录；不自动创建、移动或重命名目录，无法唯一匹配时向用户确认。`notes_dir` 为 `.` 或存在多个近似目录时不得静默选择。
+`preset: domain` 时，Creator 在 `notes_dir` 下已存在的一层或两层分类中，按文档主要用途和既有分类职责选输出目录，不按专业领域名机械匹配；分类、专业核验、文章组织三维独立。辅助目录排除在分类之外。分类缺失、父子均可能适配或多个候选时询问，不自动创建、移动、重命名或退回根目录。`notes_dir: .` 仍需本次目标确认；当前任务给出的明确完整路径即确认，仅主题则展示拟写路径并取得确认。建库确认不构成后续任意写入授权。运行时权威见 Creator `format-standard.md` §5.1。
 
-`structure.preset` 缺失或值非法时，Creator 按 `custom` 记录并报告，不因此失败。这与 Setup 面向犹豫用户的 `standard` 推荐不同：前者是缺失后的运行时降级，后者是建库时的默认建议。
+首次新库默认展示七类和五技能子类（权威定义在 Setup `structure-presets.md`），确认后用 `domain` 与显式 `notes_dir: .`；已有库不补目录、不自动迁移。字段缺失默认 `notes` 不变，四个 preset 与六项最小字段不变。两份传统 YAML 示例保留 `standard`、`notes`，通过注释及独立根分类示例展示新方案。
+
+`structure.preset` 缺失或值非法时，Creator 按 `custom` 记录并报告，不因此失败。这是运行时降级，与 Setup 首次展示默认方案不同。
 
 `target_dir` 不是 profile 字段。它是 Creator 解析 profile 与用户指令后得到的本次实际输出目录，默认取 `structure.notes_dir` 或用户指定目录。
 

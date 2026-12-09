@@ -36,6 +36,24 @@ class LinkCase(unittest.TestCase):
         return sorted(item["code"] for item in payload["findings"])
 
 
+class NumberedChinesePathTests(LinkCase):
+    def test_two_level_cross_category_and_attachment_targets(self):
+        self.write("1-实用技能/1.3-办公工具/月报.md",
+                   "# 月报\n\n[规则](../../2-制度与规则/规则.md#金额)\n\n"
+                   "[原始数据](../../attachments/一月.csv)\n")
+        self.write("2-制度与规则/规则.md", "# 规则\n\n## 金额\n\n说明\n")
+        write_text(self.tmp / "attachments" / "一月.csv", "金额\n100\n")
+        code, payload = self.check(self.tmp)
+        self.assertEqual(code, 0, payload)
+        self.assertEqual(payload["findings"], [])
+
+    def test_numbered_chinese_missing_target_is_still_an_error(self):
+        self.write("6-日常经验/复盘.md", "# 复盘\n\n[x](../7-审美与表达/未建立.md)\n")
+        code, payload = self.check(self.tmp)
+        self.assertEqual(code, 1)
+        self.assertIn("MD_LINK_MISSING", self.codes_of(payload))
+
+
 class WikilinkTests(LinkCase):
     def test_resolves_by_stem(self):
         self.write("a.md", "# A\n\n[[b]]\n")

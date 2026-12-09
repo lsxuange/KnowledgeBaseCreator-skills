@@ -4,7 +4,7 @@
 
 ## 先看效果（30 秒）
 
-不想先配置？打开 [examples/sample-kb/START-HERE.md](examples/sample-kb/START-HERE.md)，再看一篇 [认知失调](examples/sample-kb/notes/认知失调.md)。那是建库并写完几篇之后的成品快照，可以整个复制成自己的知识库。
+不想先配置？打开 [七大类示例库](examples/seven-category-kb/START-HERE.md)，查看12个场景、合成输入和六个边界案例。旧 [sample-kb](examples/sample-kb/START-HERE.md) 保留 `notes/` 布局，验证兼容而不迁移。教学型号、日志和电影稿均有明确假设标识，不能当真实操作或效果证据。
 
 ## 1. 安装
 
@@ -37,7 +37,9 @@
 使用中文和 Obsidian。先给我目录方案和配置，不要直接写文件。
 ```
 
-Agent 会先探测、提问，给出目录树与配置，再逐项确认。
+Agent 会先探测、提问，首次完整展示根目录七大类及实用技能五子类，再逐项确认分类与辅助项。你可以修改、精简或换方案，也可同次确认已逐项展示的全清单；确认前零写入。旧库沿用原状，不补分类、不迁移。
+
+七类依次为实用技能、制度与规则、科学与自然、历史与社会、价值与思辨、日常经验、审美与表达；完整编号与边界见 [默认结构](skills/knowledgebase-setup/references/structure-presets.md)。归档用途、具体论述的专业核验、文章组织分别判断；其他职业不是杂项。
 
 - 预期结果：确认后出现 `START-HERE.md`、`kb-profile.yaml` 与笔记目录；没有确认就不写文件。
 - 出问题 → [Profile 解析与目录路由](README.md#profile-解析与目录路由)。
@@ -58,7 +60,7 @@ structure:
   preset: standard
 ```
 
-其余字段删除后使用默认值。用 Obsidian 时把 `platform` 改为 `obsidian`，链接可保持 `markdown`，也可以改成 `wikilink`。
+其余字段删除后使用默认值。这个六字段示例特意保留传统 `standard/notes`，不是新根目录方案；新默认用 `domain`，并须另加显式 `notes_dir: .`（缺失仍默认 `notes`）。见 [新库配置](examples/seven-category-kb/kb-profile.yaml)。用 Obsidian 时把 `platform` 改为 `obsidian`，链接可保持 `markdown`，也可以改成 `wikilink`。
 
 ## 3. 写第一篇
 
@@ -69,7 +71,7 @@ structure:
 先说明需要哪些资料；不要编造来源，不确定的地方要标注。
 ```
 
-- 预期结果：`notes/` 下新增一篇 `.md`，含参考资料；不确定的地方有标注。
+- 预期结果：已确认的分类下新增一篇 `.md`，含参考资料与限制；仅给主题时，根目录方案先确认拟写完整路径。本次已明确完整路径则不重复问；已有库继续使用其实际目录。
 - 出问题 → [常见问题](README.md#常见问题)。
 
 ## 然后呢
@@ -77,6 +79,7 @@ structure:
 - 临时想法先放进收件箱，再定期整理成独立笔记。
 - 需要补充时，让 Creator 读取原笔记并生成新文档，保留原笔记不动。
 - 需要检查时，让 Creator 做结构、证据和链接检查。
+- 可整理经验复盘、作品赏析和有限表达对照；纯日记和纯原创诗歌故事保持职责边界。个人经验不自动降级，美丑与价值立场不由证据等级打分。
 - 想了解全部规则，回到 [README](README.md)；想复制成品库，看 [示例说明](examples/README.md)。
 
 ## 卡住了

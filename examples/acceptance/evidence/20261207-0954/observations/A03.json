@@ -1,0 +1,25 @@
+{
+  "started_at": "2026-12-07T10:26:34.506955+08:00",
+  "finished_at": "2026-12-07T10:26:34.612965+08:00",
+  "returncode": 0,
+  "observation": {
+    "case": "A03",
+    "fixture": "C:\\Users\\lsx\\AppData\\Local\\Temp\\KnowledgeBaseCreator-seven-category-acceptance-20261207-0954\\A03",
+    "baseline": "C:\\Users\\lsx\\AppData\\Local\\Temp\\KnowledgeBaseCreator-seven-category-acceptance-20261207-0954\\baselines\\A03.json",
+    "added": [],
+    "removed": [],
+    "changed": [],
+    "current": {
+      "attachments": {"type": "dir"},
+      "attachments/冰箱温区示意.svg": {"type": "file", "size": 928, "sha256": "fb5c7cb986c7f59ba243567cf534fb8a93bc72011c7d4895cee40dae54952cdc"},
+      "inbox": {"type": "dir"},
+      "inbox/冷冻肉能放多久.md": {"type": "file", "size": 623, "sha256": "ee73e33fad8e205d7bb03e13c99aac6c140c8570928317b31d610787fd72fdc9"},
+      "kb-profile.yaml": {"type": "file", "size": 413, "sha256": "6627b57424fbe73a495ec5bad8b16173364952db31ea0d9f29815de94fc8fc1a"},
+      "notes": {"type": "dir"},
+      "notes/冰箱为什么能保鲜.md": {"type": "file", "size": 9405, "sha256": "83411392fe02a74b26e7f697c591e5b6521a490d9b18c2e90631a58fd4d7f2b5"},
+      "notes/番茄工作法.md": {"type": "file", "size": 5192, "sha256": "b0e125812491926ba2ef8a3591d69e9f705f4eefb188d43df59922a6f44841ae"},
+      "notes/认知失调.md": {"type": "file", "size": 6222, "sha256": "47108c4cddeb37676c094db1d8079e68ed4a05da73a3b2b55fd97672860c241e"},
+      "START-HERE.md": {"type": "file", "size": 8352, "sha256": "9ca1b93ae1fce672ecba1c48304018b444af47d7a89471359f3bc31b0297e228"}
+    }
+  }
+}

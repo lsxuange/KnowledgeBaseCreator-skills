@@ -1,0 +1,19 @@
+# 教学示例：已在仓库实施任务中授权创建，不代表真实用户建库会话已验收。
+schema_version: 1
+kb:
+  name: "七大类教学知识库"
+  language: zh-CN
+format:
+  platform: plain
+  link_style: markdown
+  frontmatter: minimal
+  attachment_style: relative
+structure:
+  preset: domain
+  notes_dir: .
+  attachment_dir: attachments
+conventions:
+  tags: optional
+  heading_numbering: false
+review:
+  default_volatility: slow
